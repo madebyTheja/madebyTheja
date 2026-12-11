@@ -1,31 +1,31 @@
 <div align="center">
 
 <a href="https://github.com/madebyTheja">
-  <img src="./assets/hero.svg" width="100%" alt="Theja — madebyTheja" />
+  <img src="./assets/hero.svg" width="100%" alt="Theja — Spider-Verse Poster Profile" />
 </a>
 
 <br />
 
-<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-DC2626?style=for-the-badge&logo=github&logoColor=FAFAFA&labelColor=0A0A0D" alt="Repositories" /></a>
-<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-7F1D1D?style=for-the-badge&logo=githubsponsors&logoColor=FF2438&labelColor=0A0A0D" alt="Starred" /></a>
-<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow-0A0A0D?style=for-the-badge&logo=rss&logoColor=EF4444&labelColor=18181B" alt="Follow" /></a>
+<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-FF1E38?style=for-the-badge&logo=github&logoColor=FAFAFA&labelColor=09090D" alt="Repositories" /></a>
+<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-00E5FF?style=for-the-badge&logo=githubsponsors&logoColor=00E5FF&labelColor=09090D" alt="Starred" /></a>
+<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow-181820?style=for-the-badge&logo=rss&logoColor=FF1E38&labelColor=09090D" alt="Follow" /></a>
 
 </div>
 
-### Focus Areas
+### What I Build
 
-<img src="./assets/focus-areas.svg" width="100%" alt="Focus Areas" />
+<img src="./assets/focus-areas.svg" width="100%" alt="What I Build" />
 
-### Tech Stack
+### Tools & Tech
 
-<img src="./assets/tech-stack.svg" width="100%" alt="Tech Stack" />
+<img src="./assets/tech-stack.svg" width="100%" alt="Tools and Tech" />
 
-### GitHub Overview
+### GitHub Stats
 
-<img src="./assets/telemetry.svg" width="100%" alt="GitHub Overview" />
+<img src="./assets/telemetry.svg" width="100%" alt="GitHub Stats" />
 
 ---
 
 <p align="center">
-  <sub>Built by <a href="https://github.com/madebyTheja">@madebyTheja</a> · Open to collaborating on AI systems, creative coding, and open-source tools.</sub>
+  <sub>Made by <a href="https://github.com/madebyTheja">@madebyTheja</a> · Feel free to explore my repositories or reach out to collaborate.</sub>
 </p>
