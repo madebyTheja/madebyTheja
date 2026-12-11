@@ -6,9 +6,9 @@
 
 <br />
 
-<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-18181B?style=for-the-badge&logo=github&logoColor=FAFAFA" alt="Repositories" /></a>
-<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-18181B?style=for-the-badge&logo=githubsponsors&logoColor=60A5FA" alt="Starred" /></a>
-<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow-18181B?style=for-the-badge&logo=rss&logoColor=10B981" alt="Follow" /></a>
+<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-DC2626?style=for-the-badge&logo=github&logoColor=FAFAFA&labelColor=0A0A0D" alt="Repositories" /></a>
+<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-7F1D1D?style=for-the-badge&logo=githubsponsors&logoColor=FF2438&labelColor=0A0A0D" alt="Starred" /></a>
+<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow-0A0A0D?style=for-the-badge&logo=rss&logoColor=EF4444&labelColor=18181B" alt="Follow" /></a>
 
 </div>
 

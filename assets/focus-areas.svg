@@ -1,52 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Focus Areas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" width="1200" height="284" role="img" aria-label="Focus Areas - Spidy Crimson Theme">
+  <defs>
+    <linearGradient id="cardCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19080B"/>
+      <stop offset="100%" stop-color="#0A0A0D"/>
+    </linearGradient>
+  </defs>
   <style>
     .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
     .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   </style>
 
-  <rect width="1200" height="280" fill="#09090B"/>
+  <rect width="1200" height="284" fill="#09090B"/>
 
-  <!-- Card 1: AI Systems & Agents -->
+  <!-- Card 1: AI Systems, Agents & Automation -->
   <g transform="translate(0, 0)">
-    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
-    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
-    <circle cx="38" cy="38" r="6" fill="none" stroke="#60A5FA" stroke-width="2"/>
-    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">AI Systems, Agents &amp; Automation</text>
-    <text x="68" y="55" class="mono" font-size="11" fill="#60A5FA">AGENTS · MCP · WORKFLOWS</text>
-    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Designing multi-agent workflows, tool-calling pipelines, and practical automation systems.</text>
-    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Python · LLM Orchestration · n8n · Tooling</text>
+    <rect x="1" y="1" width="588" height="132" rx="10" fill="url(#cardCrimson)" stroke="#7F1D1D" stroke-width="1.3"/>
+    <!-- Subtle Corner Web -->
+    <path d="M 588 1 L 542 1 M 588 1 L 588 47 M 588 1 L 555 34 M 560 1 A 28 28 0 0 0 588 29 M 546 1 A 42 42 0 0 0 588 43"
+          fill="none" stroke="#EF4444" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="22" y="22" width="34" height="34" rx="8" fill="#0A0A0D" stroke="#52525B" stroke-width="1.2"/>
+    <circle cx="39" cy="39" r="6" fill="none" stroke="#FF2438" stroke-width="2"/>
+    <text x="70" y="37" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">AI Systems, Agents &amp; Automation</text>
+    <text x="70" y="55" class="mono" font-size="11" font-weight="600" fill="#EF4444">AGENTS · MCP · WORKFLOWS</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#D4C7C7">Designing multi-agent workflows, tool-calling pipelines, and practical automation systems.</text>
+    <text x="22" y="112" class="mono" font-size="11.5" fill="#8C7E7E">Python · LLM Orchestration · n8n · Tooling</text>
   </g>
 
   <!-- Card 2: Creative Coding, Motion & 3D Web -->
   <g transform="translate(610, 0)">
-    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
-    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
-    <polygon points="38,29 47,45 29,45" fill="none" stroke="#34D399" stroke-width="2" stroke-linejoin="round"/>
-    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Creative Coding, Motion &amp; 3D Web</text>
-    <text x="68" y="55" class="mono" font-size="11" fill="#34D399">WEBGL · SHADERS · MOTION</text>
-    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Crafting interactive 3D scenes, procedural animations, video pipelines, and kinetic UIs.</text>
-    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Three.js · GSAP · Remotion · Manim · Blender</text>
+    <rect x="1" y="1" width="588" height="132" rx="10" fill="url(#cardCrimson)" stroke="#7F1D1D" stroke-width="1.3"/>
+    <path d="M 588 1 L 542 1 M 588 1 L 588 47 M 588 1 L 555 34 M 560 1 A 28 28 0 0 0 588 29 M 546 1 A 42 42 0 0 0 588 43"
+          fill="none" stroke="#EF4444" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="22" y="22" width="34" height="34" rx="8" fill="#0A0A0D" stroke="#52525B" stroke-width="1.2"/>
+    <polygon points="39,30 48,46 30,46" fill="none" stroke="#FF2438" stroke-width="2" stroke-linejoin="round"/>
+    <text x="70" y="37" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">Creative Coding, Motion &amp; 3D Web</text>
+    <text x="70" y="55" class="mono" font-size="11" font-weight="600" fill="#EF4444">WEBGL · SHADERS · MOTION</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#D4C7C7">Crafting interactive 3D scenes, procedural animations, video pipelines, and kinetic UIs.</text>
+    <text x="22" y="112" class="mono" font-size="11.5" fill="#8C7E7E">Three.js · GSAP · Remotion · Manim · Blender</text>
   </g>
 
   <!-- Card 3: Full-Stack Web & Desktop Apps -->
-  <g transform="translate(0, 148)">
-    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
-    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
-    <rect x="30" y="31" width="16" height="14" rx="2" fill="none" stroke="#A78BFA" stroke-width="2"/>
-    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Full-Stack Web &amp; Desktop Apps</text>
-    <text x="68" y="55" class="mono" font-size="11" fill="#A78BFA">WEB · APIS · NATIVE DESKTOP</text>
-    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Shipping fast, reliable web applications, edge APIs, and native Windows desktop utilities.</text>
-    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">TypeScript · React · Next.js · Rust · C#</text>
+  <g transform="translate(0, 150)">
+    <rect x="1" y="1" width="588" height="132" rx="10" fill="url(#cardCrimson)" stroke="#7F1D1D" stroke-width="1.3"/>
+    <path d="M 588 1 L 542 1 M 588 1 L 588 47 M 588 1 L 555 34 M 560 1 A 28 28 0 0 0 588 29 M 546 1 A 42 42 0 0 0 588 43"
+          fill="none" stroke="#EF4444" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="22" y="22" width="34" height="34" rx="8" fill="#0A0A0D" stroke="#52525B" stroke-width="1.2"/>
+    <rect x="31" y="32" width="16" height="14" rx="2" fill="none" stroke="#FF2438" stroke-width="2"/>
+    <text x="70" y="37" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">Full-Stack Web &amp; Desktop Apps</text>
+    <text x="70" y="55" class="mono" font-size="11" font-weight="600" fill="#EF4444">WEB · APIS · NATIVE DESKTOP</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#D4C7C7">Shipping fast, reliable web applications, edge APIs, and native Windows desktop utilities.</text>
+    <text x="22" y="112" class="mono" font-size="11.5" fill="#8C7E7E">TypeScript · React · Next.js · Rust · C#</text>
   </g>
 
   <!-- Card 4: Open-Source Tools & Experiments -->
-  <g transform="translate(610, 148)">
-    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
-    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
-    <path d="M 32 34 L 36 38 L 32 42 M 39 42 L 45 42" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
-    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Open-Source Tools &amp; Experiments</text>
-    <text x="68" y="55" class="mono" font-size="11" fill="#F472B6">CLIS · LIBRARIES · R&amp;D</text>
-    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Building developer CLIs, creative sandboxes, and rapid prototypes in public.</text>
-    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Developer Experience · Automation · Prototypes</text>
+  <g transform="translate(610, 150)">
+    <rect x="1" y="1" width="588" height="132" rx="10" fill="url(#cardCrimson)" stroke="#7F1D1D" stroke-width="1.3"/>
+    <path d="M 588 1 L 542 1 M 588 1 L 588 47 M 588 1 L 555 34 M 560 1 A 28 28 0 0 0 588 29 M 546 1 A 42 42 0 0 0 588 43"
+          fill="none" stroke="#EF4444" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="22" y="22" width="34" height="34" rx="8" fill="#0A0A0D" stroke="#52525B" stroke-width="1.2"/>
+    <path d="M 33 35 L 37 39 L 33 43 M 40 43 L 46 43" fill="none" stroke="#FF2438" stroke-width="2" stroke-linecap="round"/>
+    <text x="70" y="37" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">Open-Source Tools &amp; Experiments</text>
+    <text x="70" y="55" class="mono" font-size="11" font-weight="600" fill="#EF4444">CLIS · LIBRARIES · R&amp;D</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#D4C7C7">Building developer CLIs, creative sandboxes, and rapid prototypes in public.</text>
+    <text x="22" y="112" class="mono" font-size="11.5" fill="#8C7E7E">Developer Experience · Automation · Prototypes</text>
   </g>
 </svg>
