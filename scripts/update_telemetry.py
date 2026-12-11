@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Render the themed GitHub stats card (assets/generated/stats.svg). Stdlib only.
-
-Aggregates every account listed in profile.json -> theme.accounts (or the
-GITHUB_USERNAMES env var, comma separated), so work spread across
-@madebyTheja and @Deadmonster-a1 shows up as one signal.
-
-If the GitHub API fails, the previous card is kept instead of being
-overwritten with zeros.
-"""
+"""Render the Black & Red Spider-Man GitHub stats card (assets/generated/stats.svg)."""
 
 from __future__ import annotations
 
@@ -64,7 +56,7 @@ def render(m: dict, t: dict) -> str:
     W, H = 1200, 250
     langs = m["languages"]
     total = sum(n for _, n in langs) or 1
-    palette = [t["ember"], t["nova"], t["field"], "#FF6B7A", "#7F1D1D", t["muted"]]
+    palette = [t["ember"], t["nova"], t["field"], t["crimson"], "#FCA5A5", t["muted"]]
     top = langs[:5]
     rest = total - sum(n for _, n in top)
     if rest:
@@ -95,14 +87,14 @@ def render(m: dict, t: dict) -> str:
         pct = round(100 * n / total)
         legend.append(
             f'<rect x="{lx}" y="{ly - 10}" width="10" height="10" rx="2" fill="{palette[i % len(palette)]}"/>'
-            f'<text x="{lx + 18}" y="{ly}" font-family="{MONO}" font-weight="500" font-size="13" fill="{t["nova"]}" fill-opacity="0.85">{esc(name)} <tspan fill="{t["muted"]}">{pct}%</tspan></text>'
+            f'<text x="{lx + 18}" y="{ly}" font-family="{MONO}" font-weight="500" font-size="13" fill="{t["nova"]}" fill-opacity="0.88">{esc(name)} <tspan fill="{t["muted"]}">{pct}%</tspan></text>'
         )
 
     who = "  +  ".join(f"@{a}" for a in m["accounts"])
     foot = f"SYNCED {m['synced']}  ·  {who}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub stats: {m["repos"]} public repos, {m["stars"]} stars, {m["followers"]} followers, {len(langs)} languages">
   <defs><style>{font_css("sg700", "mono500", "mono700")}</style>
-    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="{t["field"]}"/></pattern>
+    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="{t["ember"]}"/></pattern>
     <linearGradient id="tf" x1="1" x2="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="tm"><rect width="{W}" height="{H}" fill="url(#tf)"/></mask>
     <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
@@ -111,17 +103,16 @@ def render(m: dict, t: dict) -> str:
     <rect width="{W}" height="{H}" fill="{t["panel"]}"/>
     <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#tm)"/>
     <rect width="5" height="64" y="40" fill="{t["ember"]}"/>
-    <path d="M{W},0 L{W - 90},0 M{W},0 L{W},90 M{W},0 L{W - 65},65 M{W - 42},0 A42,42 0 0,0 {W},42 M{W - 74},0 A74,74 0 0,0 {W},74" fill="none" stroke="{t["ember"]}" stroke-opacity="0.22" stroke-width="1"/>
     {"".join(cells)}
     <line x1="828" y1="36" x2="828" y2="170" stroke="{t["line"]}"/>
     <text x="{bar_x}" y="50" font-family="{MONO}" font-weight="700" font-size="13" letter-spacing="1.6" fill="{t["ember"]}">LANGUAGES BY REPO</text>
     {"".join(segs)}
     {"".join(legend)}
-    <rect y="{H - 46}" width="{W}" height="46" fill="#07070B" fill-opacity="0.9"/>
-    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["line"]}"/>
+    <rect y="{H - 46}" width="{W}" height="46" fill="#040406" fill-opacity="0.94"/>
+    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["ember"]}" stroke-opacity="0.5"/>
     <circle cx="56" cy="{H - 23}" r="4.5" fill="{t["ember"]}"/>
     <text x="72" y="{H - 18}" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="1.2" fill="{t["muted"]}">{esc(foot)}</text>
-    <text x="{W - 48}" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-weight="700" font-size="13" letter-spacing="1.2" fill="{t["ember"]}">AUTO-SYNC / 12H</text>
+    <text x="{W - 48}" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-weight="700" font-size="13" letter-spacing="1.2" fill="{t["nova"]}">AUTO-SYNC / 12H</text>
   </g>
   <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="17.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
 </svg>

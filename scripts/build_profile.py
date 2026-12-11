@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Build the hero banner and project cards from profile.json (stdlib only).
-
-    python scripts/build_profile.py
-
-Edit profile.json (projects, links, ticker, colours) and re-run. The
-GitHub Action also runs this on every push, so a profile.json edit made on
-github.com rebuilds the cards automatically.
-"""
+"""Build the Black & Red Spider-Man hero banner and project cards from profile.json."""
 
 from __future__ import annotations
 
@@ -22,57 +15,76 @@ W, H = 1200, 420
 
 # ───────────────────────────── hero ─────────────────────────────
 
-def _spider_emblem(cx: float, cy: float, color: str, accent: str) -> str:
-    """Crisp angular Spider-Man emblem anchored at the web core."""
-    return f'''<g transform="translate({cx:.1f},{cy:.1f}) scale(1.15)" fill="{color}" stroke="{accent}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
-      <polygon points="0,-10 3.5,-4 0,-1 -3.5,-4" stroke="none"/>
-      <polygon points="0,-1 5,4 0,11 -5,4" stroke="none"/>
-      <polyline points="-3,-4 -9,-10 -12,-15" fill="none"/>
-      <polyline points="3,-4 9,-10 12,-15" fill="none"/>
-      <polyline points="-4,-1 -12,-4 -15,1" fill="none"/>
-      <polyline points="4,-1 12,-4 15,1" fill="none"/>
-      <polyline points="-4,3 -12,6 -14,13" fill="none"/>
-      <polyline points="4,3 12,6 14,13" fill="none"/>
-      <polyline points="-2,7 -7,13 -8,17" fill="none"/>
-      <polyline points="2,7 7,13 8,17" fill="none"/>
+def spider_web(t: dict, cx: float, cy: float) -> str:
+    """Organic radial spider-web with sagging catenary arcs + pulsing spider crest."""
+    spokes = []
+    angles = list(range(0, 360, 24))
+    max_r = 250.0
+    for a in angles:
+        rad = math.radians(a)
+        x2, y2 = cx + max_r * math.cos(rad), cy + max_r * math.sin(rad)
+        spokes.append(
+            f'<line x1="{cx}" y1="{cy}" x2="{x2:.1f}" y2="{y2:.1f}" '
+            f'stroke="{t["ember"]}" stroke-opacity="0.22" stroke-width="1"/>'
+        )
+
+    rings = []
+    for idx, r in enumerate([52, 92, 138, 188, 240]):
+        segs = []
+        op = 0.28 - idx * 0.035
+        for i, a1_deg in enumerate(angles):
+            a2_deg = angles[(i + 1) % len(angles)]
+            a1, a2 = math.radians(a1_deg), math.radians(a2_deg)
+            x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+            x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
+            mid = math.radians(a1_deg + 12)
+            sag = r * 0.88
+            mx, my = cx + sag * math.cos(mid), cy + sag * math.sin(mid)
+            segs.append(f"M{x1:.1f},{y1:.1f} Q{mx:.1f},{my:.1f} {x2:.1f},{y2:.1f}")
+        rings.append(
+            f'<path d="{" ".join(segs)}" fill="none" stroke="{t["nova"]}" stroke-opacity="{op:.2f}" stroke-width="1"/>'
+        )
+
+    # Top-right corner accent web
+    corner_segs = []
+    c_angles = [105, 125, 145, 165, 180]
+    for a in c_angles:
+        rad = math.radians(a)
+        corner_segs.append(f"M{W},{0} L{W + 220 * math.cos(rad):.1f},{220 * math.sin(rad):.1f}")
+    for r in [65, 125, 195]:
+        for i in range(len(c_angles) - 1):
+            a1, a2 = math.radians(c_angles[i]), math.radians(c_angles[i + 1])
+            x1, y1 = W + r * math.cos(a1), r * math.sin(a1)
+            x2, y2 = W + r * math.cos(a2), r * math.sin(a2)
+            mid = math.radians((c_angles[i] + c_angles[i + 1]) / 2)
+            mx, my = W + r * 0.88 * math.cos(mid), r * 0.88 * math.sin(mid)
+            corner_segs.append(f"M{x1:.1f},{y1:.1f} Q{mx:.1f},{my:.1f} {x2:.1f},{y2:.1f}")
+    corner_web = f'<path d="{" ".join(corner_segs)}" fill="none" stroke="{t["ember"]}" stroke-opacity="0.26" stroke-width="1"/>'
+
+    # Pulsing Spider-Sense aura + Custom Angular Black & Red Spider Crest
+    crest = f'''
+    <circle cx="{cx}" cy="{cy}" r="54" fill="url(#coreGlow)"/>
+    <circle cx="{cx}" cy="{cy}" r="22" fill="none" stroke="{t["ember"]}" stroke-width="1.4">
+      <animate attributeName="r" values="20;56" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.85;0" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <g transform="translate({cx},{cy}) scale(1.22)" stroke="{t["ember"]}" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+      <polygon points="0,-13 5,-5 0,-1 -5,-5" fill="{t["nova"]}" stroke="none"/>
+      <polygon points="0,-1 7.5,6 0,16 -7.5,6" fill="{t["ember"]}" stroke="none"/>
+      <polyline points="-4,-5 -12,-13 -16,-20"/>
+      <polyline points="4,-5 12,-13 16,-20"/>
+      <polyline points="-5,-1 -15,-5 -20,2"/>
+      <polyline points="5,-1 15,-5 20,2"/>
+      <polyline points="-5,4 -16,9 -18,18"/>
+      <polyline points="5,4 16,9 18,18"/>
+      <polyline points="-3,9 -9,18 -11,24"/>
+      <polyline points="3,9 9,18 11,24"/>
     </g>'''
 
-
-def gravity_well(t: dict, cx: float, cy: float) -> str:
-    rings, radials = [], []
-    n = 12
-    pts = []
-    for i in range(n + 1):
-        k = i / n
-        rx = 320 * (1 - k) ** 1.25 + 18
-        ry = rx * 0.30
-        y = cy + 150 * k ** 1.85
-        pts.append((rx, ry, y))
-        op = 0.14 + 0.45 * k
-        rings.append(
-            f'<ellipse cx="{cx}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
-            f'fill="none" stroke="{t["ember"]}" stroke-opacity="{op:.2f}" stroke-width="1"/>'
-        )
-    for a in range(0, 360, 15):
-        th = math.radians(a)
-        d = " ".join(
-            f"{'M' if j == 0 else 'L'}{cx + rx * math.cos(th):.1f},{y + ry * math.sin(th):.1f}"
-            for j, (rx, ry, y) in enumerate(pts)
-        )
-        radials.append(f'<path d="{d}" fill="none" stroke="{t["nova"]}" stroke-opacity="0.13" stroke-width="0.9"/>')
-    core_y = pts[-1][2]
-    core = f'''
-    <circle cx="{cx}" cy="{core_y:.1f}" r="54" fill="url(#coreGlow)"/>
-    <circle cx="{cx}" cy="{core_y:.1f}" r="18" fill="none" stroke="{t["ember"]}" stroke-width="1.3">
-      <animate attributeName="r" values="14;48" dur="3.0s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.85;0" dur="3.0s" repeatCount="indefinite"/>
-    </circle>
-    {_spider_emblem(cx, core_y, t["ember"], t["nova"])}'''
-    return "\n    ".join(radials + rings) + core, core_y
+    return "\n    ".join(spokes + rings) + corner_web + crest
 
 
 def _ellipse_path(cx: float, cy: float, rx: float, ry: float, start_deg: float) -> str:
-    """Build an elliptical SVG path starting at start_deg so each ring's t=0 positions are staggered."""
     a0 = math.radians(start_deg)
     a1 = a0 + math.pi
     x0, y0 = cx + rx * math.cos(a0), cy + ry * math.sin(a0)
@@ -85,34 +97,31 @@ def _ellipse_path(cx: float, cy: float, rx: float, ry: float, start_deg: float) 
 
 
 def orbits(t: dict, cx: float, cy: float, names: list[str]) -> str:
-    # Keep outermost ring + longest label safely left of the vertical kana pill (x=1121)
-    # and stagger start angles so labels never overlap at t=0 or during rotation.
-    specs = [(186, 68, 32, 235), (132, 46, 23, 145), (80, 26, 15, 10)]
-    # Pair shorter names on the widest ring so max x stays < 1100 at all angles
+    specs = [(210, 108, 32, 232), (150, 74, 23, 142), (96, 44, 15, 12)]
     by_len = sorted(names, key=len)
     ordered = [by_len[0], by_len[1], by_len[4], by_len[5], by_len[2], by_len[3]] if len(by_len) >= 6 else names
     out = []
     for idx, (rx, ry, dur, start_deg) in enumerate(specs):
         path = _ellipse_path(cx, cy, rx, ry, start_deg)
-        out.append(f'<path d="{path}" fill="none" stroke="{t["nova"]}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 6"/>')
+        out.append(f'<path d="{path}" fill="none" stroke="{t["ember"]}" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 6"/>')
         pair = ordered[idx * 2: idx * 2 + 2]
         for j, name in enumerate(pair):
-            colour = t["ember"] if (idx + j) % 2 == 0 else t["field"]
+            colour = t["ember"] if (idx + j) % 2 == 0 else t["nova"]
             begin = -dur * j / max(len(pair), 1)
             out.append(f'''<g>
       <circle r="4.5" fill="{colour}"/>
-      <circle r="9" fill="none" stroke="{colour}" stroke-opacity="0.45"/>
-      <text x="13" y="4.5" font-family="{MONO}" font-weight="700" font-size="14" letter-spacing="1" fill="{t["nova"]}" fill-opacity="0.9">{esc(name.upper())}</text>
+      <circle r="9" fill="none" stroke="{t["ember"]}" stroke-opacity="0.55"/>
+      <text x="13" y="4.5" font-family="{MONO}" font-weight="700" font-size="13.5" letter-spacing="1" fill="{t["nova"]}" fill-opacity="0.92">{esc(name.upper())}</text>
       <animateMotion dur="{dur}s" begin="{begin:.1f}s" repeatCount="indefinite" path="{path}"/>
     </g>''')
     return "\n    ".join(out)
 
 
 def focus_lines(t: dict, tx: float, ty: float) -> str:
-    """Manga concentration lines (集中線) creeping in from the frame edges."""
-    rnd = random.Random(2099)
+    """Comic action speed-lines converging gently toward the spider crest."""
+    rnd = random.Random(1610)
     lines = []
-    for _ in range(120):
+    for _ in range(110):
         side = rnd.random()
         if side < 0.35:
             x0, y0 = rnd.uniform(0, W), 0
@@ -122,24 +131,23 @@ def focus_lines(t: dict, tx: float, ty: float) -> str:
             x0, y0 = W, rnd.uniform(0, H)
         dx, dy = tx - x0, ty - y0
         dist = math.hypot(dx, dy)
-        length = rnd.uniform(30, 120)
+        length = rnd.uniform(30, 115)
         x1, y1 = x0 + dx / dist * length, y0 + dy / dist * length
-        w = rnd.uniform(0.6, 2.2)
+        w = rnd.uniform(0.6, 2.0)
         lines.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke-width="{w:.2f}"/>')
-    return f'<g stroke="{t["nova"]}" stroke-opacity="0.07" stroke-linecap="round">' + "".join(lines) + "</g>"
+    return f'<g stroke="{t["ember"]}" stroke-opacity="0.10" stroke-linecap="round">' + "".join(lines) + "</g>"
 
 
 def ticker(t: dict, items: list[str], y: float) -> str:
-    size = 15
+    size = 14.5
     gap = "   //   "
     run = gap.join(items) + gap
-    width = mono_width(run, size) + mono_width(" ", size) * 0  # one full cycle
-    parts = []
-    for rep in range(3):
-        parts.append(
-            f'<text x="{rep * width:.1f}" y="{y}" font-family="{MONO}" font-weight="500" '
-            f'font-size="{size}" letter-spacing="0" fill="{t["muted"]}">{esc(run)}</text>'
-        )
+    width = mono_width(run, size)
+    parts = [
+        f'<text x="{rep * width:.1f}" y="{y}" font-family="{MONO}" font-weight="500" '
+        f'font-size="{size}" letter-spacing="0" fill="{t["muted"]}">{esc(run)}</text>'
+        for rep in range(3)
+    ]
     return f'''<g class="ticker" style="animation-duration:{width / 38:.1f}s">
       {"".join(parts)}
     </g>
@@ -149,8 +157,8 @@ def ticker(t: dict, items: list[str], y: float) -> str:
 def build_hero(p: dict) -> str:
     t, me = p["theme"], p["identity"]
     names = [x["name"] for x in p["projects"]]
-    wcx, wcy = 830, 118
-    well, core_y = gravity_well(t, wcx, wcy)
+    wcx, wcy = 868, 198
+    web = spider_web(t, wcx, wcy)
 
     roles = []
     n = len(me["rotating"])
@@ -163,16 +171,10 @@ def build_hero(p: dict) -> str:
       </g>''')
     share = 100 / n
 
-    kana_x = 1146
-    vertical = "".join(
-        f'<text x="{kana_x}" y="{82 + i * 30}" text-anchor="middle" font-family="{SANS}" font-weight="700" font-size="22" fill="{t["nova"]}" fill-opacity="0.9">{ch}</text>'
-        for i, ch in enumerate("ものづくり")
-    )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(me["name"])}: {esc(me["role"])}. Where design meets engineering.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(me["name"])}: {esc(me["role"])}. Black and Red Spider-Man edition.">
   <defs>
     <style>
-{font_css("sg500", "sg700", "serif", "mono500", "mono700", "jp")}
+{font_css("sg500", "sg700", "serif", "mono500", "mono700")}
       .role{{opacity:0;animation:roleCycle {period:.1f}s infinite both}}
       @keyframes roleCycle{{0%{{opacity:0;transform:translateY(8px)}}3%{{opacity:1;transform:none}}{share - 3:.1f}%{{opacity:1;transform:none}}{share:.1f}%,100%{{opacity:0;transform:translateY(-8px)}}}}
       .caret{{animation:blink 1s steps(1) infinite}}
@@ -184,50 +186,50 @@ def build_hero(p: dict) -> str:
       }}
     </style>
     <clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-    <radialGradient id="emberWash" cx="{wcx / W:.3f}" cy="{core_y / H:.3f}" r="0.55">
-      <stop offset="0" stop-color="{t["ember"]}" stop-opacity="0.30"/>
-      <stop offset="0.45" stop-color="{t["ember"]}" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="{t["ember"]}" stop-opacity="0"/>
+    <radialGradient id="emberWash" cx="{wcx / W:.3f}" cy="{wcy / H:.3f}" r="0.56">
+      <stop offset="0" stop-color="{t["ember"]}" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="{t["crimson"]}" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="{t["space"]}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="fieldWash" cx="0.08" cy="0" r="0.7">
-      <stop offset="0" stop-color="{t["field"]}" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="{t["field"]}" stop-opacity="0"/>
+    <radialGradient id="topWash" cx="0.08" cy="0" r="0.65">
+      <stop offset="0" stop-color="{t["ember"]}" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="{t["space"]}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="coreGlow">
-      <stop offset="0" stop-color="{t["ember"]}" stop-opacity="0.9"/>
-      <stop offset="0.35" stop-color="{t["ember"]}" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="{t["ember"]}" stop-opacity="0"/>
+      <stop offset="0" stop-color="{t["ember"]}" stop-opacity="0.85"/>
+      <stop offset="0.4" stop-color="{t["crimson"]}" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="{t["space"]}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse">
-      <circle cx="3.5" cy="3.5" r="1.25" fill="{t["nova"]}"/>
+    <pattern id="tone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.35" fill="{t["ember"]}"/>
     </pattern>
-    <linearGradient id="toneFade" x1="0" y1="1" x2="0.6" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
-      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    <linearGradient id="toneFade" x1="0" y1="1" x2="0.65" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <mask id="toneMask"><rect width="{W}" height="{H}" fill="url(#toneFade)"/></mask>
     <linearGradient id="wellFade" x1="0" x2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.22" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.20" stop-color="#fff" stop-opacity="1"/>
     </linearGradient>
-    <mask id="wellMask"><rect x="540" width="{W - 540}" height="{H}" fill="url(#wellFade)"/></mask>
+    <mask id="wellMask"><rect x="520" width="{W - 520}" height="{H}" fill="url(#wellFade)"/></mask>
   </defs>
 
   <g clip-path="url(#frame)">
     <rect width="{W}" height="{H}" fill="{t["space"]}"/>
-    <rect width="{W}" height="{H}" fill="url(#fieldWash)"/>
+    <rect width="{W}" height="{H}" fill="url(#topWash)"/>
     <rect width="{W}" height="{H}" fill="url(#emberWash)"/>
     <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#toneMask)"/>
-    {focus_lines(t, wcx, core_y)}
+    {focus_lines(t, wcx, wcy)}
 
     <g mask="url(#wellMask)">
-    {well}
-    {orbits(t, wcx, core_y - 62, names)}
+    {web}
+    {orbits(t, wcx, wcy, names)}
     </g>
 
     <!-- status row -->
     <g transform="translate(56,46)">
-      <rect width="112" height="30" rx="15" fill="{t["panel"]}" stroke="{t["line"]}"/>
+      <rect width="112" height="30" rx="15" fill="{t["panel"]}" stroke="{t["ember"]}" stroke-opacity="0.65"/>
       <circle cx="18" cy="15" r="4.5" fill="{t["ember"]}">
         <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
       </circle>
@@ -235,12 +237,19 @@ def build_hero(p: dict) -> str:
       <text x="128" y="20" font-family="{MONO}" font-weight="500" font-size="14" letter-spacing="1.2" fill="{t["muted"]}">{esc(me["location"])}  ·  {esc(me["timezone"])}  ·  @{esc(me["handle"].upper())}</text>
     </g>
 
-    <!-- name -->
-    <text x="50" y="198" font-family="{SANS}" font-weight="700" font-size="138" letter-spacing="-5" fill="{t["nova"]}">{esc(me["name"])}<tspan dx="14" dy="-78" font-weight="700" font-size="24" letter-spacing="2" fill="{t["ember"]}">{esc(me["kana"])}</tspan></text>
+    <!-- name with crisp red Spider-Man comic ink offset -->
+    <g transform="translate(50,198)">
+      <text x="4" y="4" font-family="{SANS}" font-weight="700" font-size="138" letter-spacing="-5" fill="{t["ember"]}" fill-opacity="0.88">{esc(me["name"])}</text>
+      <text x="0" y="0" font-family="{SANS}" font-weight="700" font-size="138" letter-spacing="-5" fill="{t["nova"]}">{esc(me["name"])}</text>
+    </g>
 
-    <text x="58" y="244" font-family="{SANS}" font-weight="500" font-size="24" fill="{t["nova"]}" fill-opacity="0.92">{esc(me["role"])}</text>
+    <!-- crimson Spider-Man badge next to name -->
+    <rect x="448" y="100" width="110" height="26" rx="4" fill="{t["ember"]}"/>
+    <text x="503" y="118" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="12" letter-spacing="1.4" fill="{t["nova"]}">{esc(me["badge"])}</text>
 
-    <!-- tagline: design in serif, engineering in mono -->
+    <text x="58" y="244" font-family="{SANS}" font-weight="500" font-size="24" fill="{t["nova"]}" fill-opacity="0.94">{esc(me["role"])}</text>
+
+    <!-- tagline: design in serif, engineering in crimson mono -->
     <text x="58" y="292" font-size="30" fill="{t["muted"]}"><tspan font-family="{SANS}" font-weight="500" font-size="24">Where </tspan><tspan font-family="{SERIF}" font-style="italic" font-size="34" fill="{t["nova"]}">design</tspan><tspan font-family="{SANS}" font-weight="500" font-size="24"> meets </tspan><tspan font-family="{MONO}" font-weight="700" font-size="24" fill="{t["ember"]}">engineering()</tspan></text>
 
     <!-- rotating build line -->
@@ -250,23 +259,17 @@ def build_hero(p: dict) -> str:
       {"".join(roles)}
     </g>
 
-    <!-- vertical kana: monozukuri (pill sits above the orbits so labels slide under it) -->
-    <rect x="{kana_x - 25}" y="30" width="50" height="232" rx="25" fill="{t["space"]}" fill-opacity="0.92" stroke="{t["line"]}"/>
-    <line x1="{kana_x}" y1="44" x2="{kana_x}" y2="58" stroke="{t["ember"]}" stroke-width="2"/>
-    {vertical}
-    <line x1="{kana_x}" y1="232" x2="{kana_x}" y2="246" stroke="{t["ember"]}" stroke-width="2"/>
-
-    <!-- ticker -->
-    <rect y="{H - 46}" width="{W}" height="46" fill="#07070B" fill-opacity="0.92"/>
-    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["line"]}"/>
+    <!-- bottom ticker -->
+    <rect y="{H - 46}" width="{W}" height="46" fill="#040406" fill-opacity="0.94"/>
+    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["ember"]}" stroke-opacity="0.55"/>
     {ticker(t, me["ticker"], H - 18)}
 
-    <!-- panel crop marks -->
-    <g stroke="{t["ember"]}" stroke-width="2.5" fill="none" stroke-linecap="square">
+    <!-- crimson comic crop marks -->
+    <g stroke="{t["ember"]}" stroke-width="2.8" fill="none" stroke-linecap="square">
       <path d="M18,38 V18 H38"/><path d="M{W - 38},18 H{W - 18} V38"/>
     </g>
   </g>
-  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="17.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="17.5" fill="none" stroke="{t["ember"]}" stroke-opacity="0.45" stroke-width="1.5"/>
 </svg>
 '''
 
@@ -313,7 +316,7 @@ def build_card(p: dict, idx: int, proj: dict) -> str:
 
     lines = wrap(proj["tagline"], 50)[:2]
     tag = "".join(
-        f'<text x="34" y="{164 + i * 27}" font-family="{SANS}" font-weight="500" font-size="19" fill="#C9C9D6">{esc(l)}</text>'
+        f'<text x="34" y="{164 + i * 27}" font-family="{SANS}" font-weight="500" font-size="19" fill="#E4E4E7">{esc(l)}</text>'
         for i, l in enumerate(lines)
     )
 
@@ -324,7 +327,7 @@ def build_card(p: dict, idx: int, proj: dict) -> str:
             break
         chips.append(
             f'<rect x="{x:.1f}" y="210" width="{w:.1f}" height="30" rx="15" fill="{t["space"]}" stroke="{t["line"]}"/>'
-            f'<text x="{x + 13:.1f}" y="230" font-family="{MONO}" font-weight="500" font-size="14" fill="{t["nova"]}" fill-opacity="0.88">{esc(s)}</text>'
+            f'<text x="{x + 13:.1f}" y="230" font-family="{MONO}" font-weight="500" font-size="14" fill="{t["nova"]}" fill-opacity="0.90">{esc(s)}</text>'
         )
         x += w + 8
 
@@ -339,13 +342,20 @@ def build_card(p: dict, idx: int, proj: dict) -> str:
     pill_fill = a if live else "none"
     pill_text = t["space"] if live else a
 
+    # Subtle Spider-Web corner lines in top-right
+    corner_web = (
+        f'<path d="M{cw},0 L{cw - 56},0 M{cw},0 L{cw},56 M{cw},0 L{cw - 42},42 '
+        f'M{cw - 32},0 A32,32 0 0,0 {cw},32 M{cw - 48},0 A48,48 0 0,0 {cw},48" '
+        f'fill="none" stroke="{t["ember"]}" stroke-opacity="0.22" stroke-width="1"/>'
+    )
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw + 8} {ch + 8}" width="{cw + 8}" height="{ch + 8}" role="img" aria-label="{esc(proj["name"])}: {esc(proj["tagline"])}">
   <defs>
     <style>{font_css("sg500", "sg700", "mono500", "mono700")}</style>
     <clipPath id="c"><rect width="{cw}" height="{ch}" rx="18"/></clipPath>
-    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="{a}"/></pattern>
+    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="{t["ember"]}"/></pattern>
     <radialGradient id="tf" cx="1" cy="1" r="0.75">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="0.32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
     <mask id="tm"><rect width="{cw}" height="{ch}" fill="url(#tf)"/></mask>
   </defs>
@@ -353,7 +363,7 @@ def build_card(p: dict, idx: int, proj: dict) -> str:
   <g clip-path="url(#c)">
     <rect width="{cw}" height="{ch}" fill="{t["panel"]}"/>
     <rect width="{cw}" height="{ch}" fill="url(#tone)" mask="url(#tm)"/>
-    <path d="M{cw},0 L{cw - 76},0 M{cw},0 L{cw},76 M{cw},0 L{cw - 56},56 M{cw - 32},0 A32,32 0 0,0 {cw},32 M{cw - 58},0 A58,58 0 0,0 {cw},58" fill="none" stroke="{t["ember"]}" stroke-opacity="0.18" stroke-width="1"/>
+    {corner_web}
     <g transform="translate(486,126)" opacity="0.30">{glyph(proj.get("glyph", ""), a)}</g>
     <rect width="5" height="64" y="28" fill="{a}"/>
     <text x="34" y="52" font-family="{MONO}" font-weight="700" font-size="15" letter-spacing="1.5" fill="{a}">CH.{idx:02d}</text>

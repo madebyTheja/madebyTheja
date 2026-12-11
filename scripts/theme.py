@@ -1,6 +1,6 @@
 """Shared theme helpers for the madebyTheja profile assets (stdlib only).
 
-Every SVG embeds its own subset fonts as base64 so it renders the same on
+Every SVG embeds its own subset fonts as base64 so it renders consistently on
 GitHub (images are loaded through a proxy and cannot reach external fonts).
 """
 
@@ -16,24 +16,19 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
 PROFILE_PATH = ROOT / "profile.json"
 
-# family alias -> (file, weight, style)
 FONTS = {
     "sg500": ("SG", "space-grotesk-latin-500-normal.woff2", 500, "normal"),
     "sg700": ("SG", "space-grotesk-latin-700-normal.woff2", 700, "normal"),
     "serif": ("IS", "instrument-serif-latin-400-italic.woff2", 400, "italic"),
     "mono500": ("JBM", "jetbrains-mono-latin-500-normal.woff2", 500, "normal"),
     "mono700": ("JBM", "jetbrains-mono-latin-700-normal.woff2", 700, "normal"),
-    "jp": ("JP", "noto-sans-jp-subset-700.woff2", 700, "normal"),
 }
 
-# Font stacks (JP last so kana/kanji fall through to the Japanese subset)
-SANS = "SG, JP, 'Segoe UI', system-ui, sans-serif"
+SANS = "SG, 'Segoe UI', system-ui, sans-serif"
 SERIF = "IS, Georgia, serif"
-MONO = "JBM, JP, ui-monospace, Consolas, monospace"
+MONO = "JBM, ui-monospace, Consolas, monospace"
 
-# Advance widths in em, used to size chips and the ticker
 MONO_ADVANCE = 0.6
-JP_ADVANCE = 1.0
 
 
 @lru_cache(maxsize=None)
@@ -61,11 +56,7 @@ def esc(text: str) -> str:
 
 
 def mono_width(text: str, size: float) -> float:
-    """Approximate rendered width of monospace text (CJK counted full-width)."""
-    width = 0.0
-    for ch in text:
-        width += JP_ADVANCE if ord(ch) > 0x2E80 else MONO_ADVANCE
-    return width * size
+    return len(text) * MONO_ADVANCE * size
 
 
 def wrap(text: str, limit: int) -> list[str]:

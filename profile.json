@@ -1,7 +1,7 @@
 {
   "identity": {
     "name": "Theja",
-    "kana": "テジャ",
+    "badge": "SPIDY // 01",
     "handle": "madebyTheja",
     "role": "AI Product Engineer · Founder of GRAVIT",
     "location": "KURNOOL, IN",
@@ -11,19 +11,20 @@
       "B.TECH CSE (AI) · RUCE '27",
       "FOUNDER · GRAVIT",
       "AGENTS · 3D WEB · MOTION · APPS",
-      "設計 × 工学",
+      "BLACK & RED EDITION",
       "OPEN TO SWE / AI INTERNSHIPS",
-      "ものづくり — THE CRAFT OF MAKING"
+      "BUILT WITH PRECISION"
     ]
   },
   "theme": {
-    "space": "#070709",
-    "panel": "#0F0B0D",
-    "line": "#38151C",
-    "ember": "#FF1E38",
-    "field": "#B91C1C",
-    "nova": "#F8F6F2",
-    "muted": "#A9989C",
+    "space": "#060609",
+    "panel": "#0D0E13",
+    "line": "#2A1216",
+    "ember": "#E62429",
+    "field": "#FF4D52",
+    "crimson": "#991B1B",
+    "nova": "#FAFAFA",
+    "muted": "#A1A1AA",
     "accounts": ["madebyTheja", "Deadmonster-a1"]
   },
   "projects": [
@@ -44,7 +45,7 @@
       "kind": "EDTECH PLATFORM",
       "status": "LIVE",
       "glyph": "book",
-      "accent": "ember",
+      "accent": "field",
       "tagline": "Learning platform for code and AI: courses, live classes, practice and an AI study companion.",
       "stack": ["Next.js", "Supabase", "Three.js", "Razorpay"],
       "repo": "https://github.com/Deadmonster-a1/Asci_academy"
