@@ -6,10 +6,10 @@
 
 <br /><br />
 
-<a href="https://mokshagnatheja.me"><img src="https://img.shields.io/badge/Portfolio-mokshagnatheja.me-FF6A39?style=for-the-badge&labelColor=0A0A0F" alt="Portfolio" /></a>
-<a href="https://gravit.agency"><img src="https://img.shields.io/badge/Studio-gravit.agency-6E7BFF?style=for-the-badge&labelColor=0A0A0F" alt="GRAVIT" /></a>
-<a href="https://www.linkedin.com/in/master-a1-0008b230a"><img src="https://img.shields.io/badge/LinkedIn-Connect-F8F8F0?style=for-the-badge&labelColor=0A0A0F" alt="LinkedIn" /></a>
-<a href="mailto:hello@gravit.agency"><img src="https://img.shields.io/badge/Say_hi-hello%40gravit.agency-FF6A39?style=for-the-badge&labelColor=0A0A0F" alt="Email" /></a>
+<a href="https://mokshagnatheja.me"><img src="https://img.shields.io/badge/Portfolio-mokshagnatheja.me-FF1E38?style=for-the-badge&labelColor=070709" alt="Portfolio" /></a>
+<a href="https://gravit.agency"><img src="https://img.shields.io/badge/Studio-gravit.agency-B91C1C?style=for-the-badge&labelColor=070709" alt="GRAVIT" /></a>
+<a href="https://www.linkedin.com/in/master-a1-0008b230a"><img src="https://img.shields.io/badge/LinkedIn-Connect-F8F6F2?style=for-the-badge&labelColor=070709" alt="LinkedIn" /></a>
+<a href="mailto:hello@gravit.agency"><img src="https://img.shields.io/badge/Say_hi-hello%40gravit.agency-FF1E38?style=for-the-badge&labelColor=070709" alt="Email" /></a>
 
 </div>
 
@@ -49,31 +49,31 @@ I build where design and engineering overlap: **AI agents** that act on your mac
 ### `03` &nbsp;Toolkit
 
 **Think** &nbsp;
-![Python](https://img.shields.io/badge/Python-0A0A0F?style=flat-square&logo=python&logoColor=FF6A39)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-0A0A0F?style=flat-square&logo=scikitlearn&logoColor=FF6A39)
-![Ollama](https://img.shields.io/badge/Ollama-0A0A0F?style=flat-square&logo=ollama&logoColor=F8F8F0)
-![Claude](https://img.shields.io/badge/Claude_API-0A0A0F?style=flat-square&logo=anthropic&logoColor=F8F8F0)
-![Gemini](https://img.shields.io/badge/Gemini_API-0A0A0F?style=flat-square&logo=googlegemini&logoColor=6E7BFF)
-![n8n](https://img.shields.io/badge/n8n-0A0A0F?style=flat-square&logo=n8n&logoColor=FF6A39)
+![Python](https://img.shields.io/badge/Python-070709?style=flat-square&logo=python&logoColor=FF1E38)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-070709?style=flat-square&logo=scikitlearn&logoColor=FF1E38)
+![Ollama](https://img.shields.io/badge/Ollama-070709?style=flat-square&logo=ollama&logoColor=F8F6F2)
+![Claude](https://img.shields.io/badge/Claude_API-070709?style=flat-square&logo=anthropic&logoColor=F8F6F2)
+![Gemini](https://img.shields.io/badge/Gemini_API-070709?style=flat-square&logo=googlegemini&logoColor=FF4D5E)
+![n8n](https://img.shields.io/badge/n8n-070709?style=flat-square&logo=n8n&logoColor=FF1E38)
 
 **Make** &nbsp;
-![TypeScript](https://img.shields.io/badge/TypeScript-0A0A0F?style=flat-square&logo=typescript&logoColor=6E7BFF)
-![Next.js](https://img.shields.io/badge/Next.js-0A0A0F?style=flat-square&logo=nextdotjs&logoColor=F8F8F0)
-![React](https://img.shields.io/badge/React-0A0A0F?style=flat-square&logo=react&logoColor=6E7BFF)
-![Three.js](https://img.shields.io/badge/Three.js_%2F_R3F-0A0A0F?style=flat-square&logo=threedotjs&logoColor=F8F8F0)
-![GSAP](https://img.shields.io/badge/GSAP-0A0A0F?style=flat-square&logo=gsap&logoColor=FF6A39)
-![Remotion](https://img.shields.io/badge/Remotion-0A0A0F?style=flat-square)
-![C#](https://img.shields.io/badge/C%23_%2F_.NET-0A0A0F?style=flat-square&logo=dotnet&logoColor=6E7BFF)
-![Flutter](https://img.shields.io/badge/Flutter-0A0A0F?style=flat-square&logo=flutter&logoColor=6E7BFF)
+![TypeScript](https://img.shields.io/badge/TypeScript-070709?style=flat-square&logo=typescript&logoColor=FF4D5E)
+![Next.js](https://img.shields.io/badge/Next.js-070709?style=flat-square&logo=nextdotjs&logoColor=F8F6F2)
+![React](https://img.shields.io/badge/React-070709?style=flat-square&logo=react&logoColor=FF1E38)
+![Three.js](https://img.shields.io/badge/Three.js_%2F_R3F-070709?style=flat-square&logo=threedotjs&logoColor=F8F6F2)
+![GSAP](https://img.shields.io/badge/GSAP-070709?style=flat-square&logo=gsap&logoColor=FF1E38)
+![Remotion](https://img.shields.io/badge/Remotion-070709?style=flat-square)
+![C#](https://img.shields.io/badge/C%23_%2F_.NET-070709?style=flat-square&logo=dotnet&logoColor=FF4D5E)
+![Flutter](https://img.shields.io/badge/Flutter-070709?style=flat-square&logo=flutter&logoColor=FF1E38)
 
 **Ship** &nbsp;
-![FastAPI](https://img.shields.io/badge/FastAPI-0A0A0F?style=flat-square&logo=fastapi&logoColor=FF6A39)
-![Supabase](https://img.shields.io/badge/Supabase-0A0A0F?style=flat-square&logo=supabase&logoColor=6E7BFF)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0A0A0F?style=flat-square&logo=postgresql&logoColor=F8F8F0)
-![Redis](https://img.shields.io/badge/Redis-0A0A0F?style=flat-square&logo=redis&logoColor=FF6A39)
-![Docker](https://img.shields.io/badge/Docker-0A0A0F?style=flat-square&logo=docker&logoColor=6E7BFF)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-0A0A0F?style=flat-square&logo=cloudflare&logoColor=FF6A39)
-![Vercel](https://img.shields.io/badge/Vercel-0A0A0F?style=flat-square&logo=vercel&logoColor=F8F8F0)
+![FastAPI](https://img.shields.io/badge/FastAPI-070709?style=flat-square&logo=fastapi&logoColor=FF1E38)
+![Supabase](https://img.shields.io/badge/Supabase-070709?style=flat-square&logo=supabase&logoColor=FF4D5E)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-070709?style=flat-square&logo=postgresql&logoColor=F8F6F2)
+![Redis](https://img.shields.io/badge/Redis-070709?style=flat-square&logo=redis&logoColor=FF1E38)
+![Docker](https://img.shields.io/badge/Docker-070709?style=flat-square&logo=docker&logoColor=FF4D5E)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-070709?style=flat-square&logo=cloudflare&logoColor=FF1E38)
+![Vercel](https://img.shields.io/badge/Vercel-070709?style=flat-square&logo=vercel&logoColor=F8F6F2)
 
 <br />
 

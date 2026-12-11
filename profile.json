@@ -17,13 +17,13 @@
     ]
   },
   "theme": {
-    "space": "#0A0A0F",
-    "panel": "#101019",
-    "line": "#26263A",
-    "ember": "#FF6A39",
-    "field": "#6E7BFF",
-    "nova": "#F8F8F0",
-    "muted": "#9A9AB0",
+    "space": "#070709",
+    "panel": "#0F0B0D",
+    "line": "#38151C",
+    "ember": "#FF1E38",
+    "field": "#B91C1C",
+    "nova": "#F8F6F2",
+    "muted": "#A9989C",
     "accounts": ["madebyTheja", "Deadmonster-a1"]
   },
   "projects": [
@@ -44,7 +44,7 @@
       "kind": "EDTECH PLATFORM",
       "status": "LIVE",
       "glyph": "book",
-      "accent": "field",
+      "accent": "ember",
       "tagline": "Learning platform for code and AI: courses, live classes, practice and an AI study companion.",
       "stack": ["Next.js", "Supabase", "Three.js", "Razorpay"],
       "repo": "https://github.com/Deadmonster-a1/Asci_academy"

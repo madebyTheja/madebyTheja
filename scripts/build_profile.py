@@ -22,20 +22,36 @@ W, H = 1200, 420
 
 # ───────────────────────────── hero ─────────────────────────────
 
+def _spider_emblem(cx: float, cy: float, color: str, accent: str) -> str:
+    """Crisp angular Spider-Man emblem anchored at the web core."""
+    return f'''<g transform="translate({cx:.1f},{cy:.1f}) scale(1.15)" fill="{color}" stroke="{accent}" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+      <polygon points="0,-10 3.5,-4 0,-1 -3.5,-4" stroke="none"/>
+      <polygon points="0,-1 5,4 0,11 -5,4" stroke="none"/>
+      <polyline points="-3,-4 -9,-10 -12,-15" fill="none"/>
+      <polyline points="3,-4 9,-10 12,-15" fill="none"/>
+      <polyline points="-4,-1 -12,-4 -15,1" fill="none"/>
+      <polyline points="4,-1 12,-4 15,1" fill="none"/>
+      <polyline points="-4,3 -12,6 -14,13" fill="none"/>
+      <polyline points="4,3 12,6 14,13" fill="none"/>
+      <polyline points="-2,7 -7,13 -8,17" fill="none"/>
+      <polyline points="2,7 7,13 8,17" fill="none"/>
+    </g>'''
+
+
 def gravity_well(t: dict, cx: float, cy: float) -> str:
     rings, radials = [], []
     n = 12
     pts = []
     for i in range(n + 1):
         k = i / n
-        rx = 330 * (1 - k) ** 1.25 + 16
-        ry = rx * 0.28
-        y = cy + 150 * k ** 1.9
+        rx = 320 * (1 - k) ** 1.25 + 18
+        ry = rx * 0.30
+        y = cy + 150 * k ** 1.85
         pts.append((rx, ry, y))
-        op = 0.10 + 0.45 * k
+        op = 0.14 + 0.45 * k
         rings.append(
             f'<ellipse cx="{cx}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
-            f'fill="none" stroke="{t["field"]}" stroke-opacity="{op:.2f}" stroke-width="1"/>'
+            f'fill="none" stroke="{t["ember"]}" stroke-opacity="{op:.2f}" stroke-width="1"/>'
         )
     for a in range(0, 360, 15):
         th = math.radians(a)
@@ -43,17 +59,15 @@ def gravity_well(t: dict, cx: float, cy: float) -> str:
             f"{'M' if j == 0 else 'L'}{cx + rx * math.cos(th):.1f},{y + ry * math.sin(th):.1f}"
             for j, (rx, ry, y) in enumerate(pts)
         )
-        radials.append(f'<path d="{d}" fill="none" stroke="{t["field"]}" stroke-opacity="0.16" stroke-width="1"/>')
+        radials.append(f'<path d="{d}" fill="none" stroke="{t["nova"]}" stroke-opacity="0.13" stroke-width="0.9"/>')
     core_y = pts[-1][2]
     core = f'''
-    <circle cx="{cx}" cy="{core_y:.1f}" r="46" fill="url(#coreGlow)"/>
-    <circle cx="{cx}" cy="{core_y:.1f}" r="7" fill="{t["ember"]}">
-      <animate attributeName="r" values="6;9;6" dur="3.2s" repeatCount="indefinite"/>
+    <circle cx="{cx}" cy="{core_y:.1f}" r="54" fill="url(#coreGlow)"/>
+    <circle cx="{cx}" cy="{core_y:.1f}" r="18" fill="none" stroke="{t["ember"]}" stroke-width="1.3">
+      <animate attributeName="r" values="14;48" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.85;0" dur="3.0s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="{cx}" cy="{core_y:.1f}" r="16" fill="none" stroke="{t["ember"]}" stroke-width="1.2">
-      <animate attributeName="r" values="10;40" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.8;0" dur="3.2s" repeatCount="indefinite"/>
-    </circle>'''
+    {_spider_emblem(cx, core_y, t["ember"], t["nova"])}'''
     return "\n    ".join(radials + rings) + core, core_y
 
 
@@ -208,13 +222,13 @@ def build_hero(p: dict) -> str:
 
     <g mask="url(#wellMask)">
     {well}
-    {orbits(t, wcx, core_y - 30, names)}
+    {orbits(t, wcx, core_y - 62, names)}
     </g>
 
     <!-- status row -->
     <g transform="translate(56,46)">
       <rect width="112" height="30" rx="15" fill="{t["panel"]}" stroke="{t["line"]}"/>
-      <circle cx="18" cy="15" r="4.5" fill="#3DDC97">
+      <circle cx="18" cy="15" r="4.5" fill="{t["ember"]}">
         <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
       </circle>
       <text x="30" y="20" font-family="{MONO}" font-weight="700" font-size="14" letter-spacing="1.5" fill="{t["nova"]}">ONLINE</text>
@@ -339,6 +353,7 @@ def build_card(p: dict, idx: int, proj: dict) -> str:
   <g clip-path="url(#c)">
     <rect width="{cw}" height="{ch}" fill="{t["panel"]}"/>
     <rect width="{cw}" height="{ch}" fill="url(#tone)" mask="url(#tm)"/>
+    <path d="M{cw},0 L{cw - 76},0 M{cw},0 L{cw},76 M{cw},0 L{cw - 56},56 M{cw - 32},0 A32,32 0 0,0 {cw},32 M{cw - 58},0 A58,58 0 0,0 {cw},58" fill="none" stroke="{t["ember"]}" stroke-opacity="0.18" stroke-width="1"/>
     <g transform="translate(486,126)" opacity="0.30">{glyph(proj.get("glyph", ""), a)}</g>
     <rect width="5" height="64" y="28" fill="{a}"/>
     <text x="34" y="52" font-family="{MONO}" font-weight="700" font-size="15" letter-spacing="1.5" fill="{a}">CH.{idx:02d}</text>
