@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 124" width="1200" height="124" role="img" aria-label="Night City Uplink Footer">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#FCEE09"/>
+      <stop offset="100%" stop-color="#FF003C"/>
+    </linearGradient>
+    <pattern id="footHazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="#FCEE09"/>
+      <rect x="8" width="8" height="16" fill="#07080D"/>
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .head { font-family: 'Orbitron', 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 800; }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    .flow { stroke-dasharray: 18 12; animation: dashFlow 2.5s linear infinite; }
+  </style>
+
+  <polygon points="20,8 1180,8 1192,20 1192,104 1180,116 20,116 8,104 8,20"
+           fill="#070910" stroke="url(#footGrad)" stroke-width="1.5"/>
+
+  <!-- Hazard Strip Bottom -->
+  <rect x="28" y="109" width="220" height="7" fill="url(#footHazard)"/>
+  <rect x="952" y="109" width="220" height="7" fill="url(#footHazard)"/>
+
+  <!-- Animated Signal Pulse Line -->
+  <polyline points="36,42 360,42 380,26 400,58 420,32 440,42 760,42 780,26 800,58 820,32 840,42 1164,42"
+            fill="none" stroke="#00F0FF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <polyline points="36,42 360,42 380,26 400,58 420,32 440,42 760,42 780,26 800,58 820,32 840,42 1164,42"
+            fill="none" stroke="#00F0FF" stroke-width="1.8" class="flow"/>
+
+  <text x="600" y="72" text-anchor="middle" class="head" font-size="18" fill="#F8FAFC" letter-spacing="4">
+    END_OF_TRANSMISSION // SEE YOU IN NIGHT CITY
+  </text>
+  <text x="600" y="95" text-anchor="middle" class="mono" font-size="11.5" fill="#94A3B8" letter-spacing="1.8">
+    BUILT BY <tspan fill="#00F0FF">@madebyTheja</tspan> · OPEN FOR COLLABORATION ON <tspan fill="#FCEE09">AI</tspan>, <tspan fill="#FF003C">3D/MOTION</tspan> &amp; <tspan fill="#00FF9F">OPEN-SOURCE</tspan>
+  </text>
+</svg>
