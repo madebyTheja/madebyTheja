@@ -57,13 +57,31 @@ def gravity_well(t: dict, cx: float, cy: float) -> str:
     return "\n    ".join(radials + rings) + core, core_y
 
 
+def _ellipse_path(cx: float, cy: float, rx: float, ry: float, start_deg: float) -> str:
+    """Build an elliptical SVG path starting at start_deg so each ring's t=0 positions are staggered."""
+    a0 = math.radians(start_deg)
+    a1 = a0 + math.pi
+    x0, y0 = cx + rx * math.cos(a0), cy + ry * math.sin(a0)
+    x1, y1 = cx + rx * math.cos(a1), cy + ry * math.sin(a1)
+    return (
+        f"M{x0:.1f},{y0:.1f} "
+        f"A{rx},{ry} 0 1,0 {x1:.1f},{y1:.1f} "
+        f"A{rx},{ry} 0 1,0 {x0:.1f},{y0:.1f}"
+    )
+
+
 def orbits(t: dict, cx: float, cy: float, names: list[str]) -> str:
-    specs = [(228, 60, 30), (160, 42, 22), (98, 26, 15)]
+    # Keep outermost ring + longest label safely left of the vertical kana pill (x=1121)
+    # and stagger start angles so labels never overlap at t=0 or during rotation.
+    specs = [(186, 68, 32, 235), (132, 46, 23, 145), (80, 26, 15, 10)]
+    # Pair shorter names on the widest ring so max x stays < 1100 at all angles
+    by_len = sorted(names, key=len)
+    ordered = [by_len[0], by_len[1], by_len[4], by_len[5], by_len[2], by_len[3]] if len(by_len) >= 6 else names
     out = []
-    for idx, (rx, ry, dur) in enumerate(specs):
-        path = f"M{cx - rx},{cy} a{rx},{ry} 0 1,0 {2 * rx},0 a{rx},{ry} 0 1,0 {-2 * rx},0"
+    for idx, (rx, ry, dur, start_deg) in enumerate(specs):
+        path = _ellipse_path(cx, cy, rx, ry, start_deg)
         out.append(f'<path d="{path}" fill="none" stroke="{t["nova"]}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 6"/>')
-        pair = names[idx * 2: idx * 2 + 2]
+        pair = ordered[idx * 2: idx * 2 + 2]
         for j, name in enumerate(pair):
             colour = t["ember"] if (idx + j) % 2 == 0 else t["field"]
             begin = -dur * j / max(len(pair), 1)
@@ -117,7 +135,7 @@ def ticker(t: dict, items: list[str], y: float) -> str:
 def build_hero(p: dict) -> str:
     t, me = p["theme"], p["identity"]
     names = [x["name"] for x in p["projects"]]
-    wcx, wcy = 870, 118
+    wcx, wcy = 830, 118
     well, core_y = gravity_well(t, wcx, wcy)
 
     roles = []
