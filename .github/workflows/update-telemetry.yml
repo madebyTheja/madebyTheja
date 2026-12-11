@@ -1,42 +1,47 @@
-name: Update GitHub Overview
+name: Build profile assets
 
 on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - "scripts/update_telemetry.py"
+      - "profile.json"
+      - "scripts/**"
+      - ".github/workflows/update-telemetry.yml"
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
 jobs:
-  update-overview:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Update README telemetry badges
+      - name: Rebuild hero + project cards from profile.json
+        run: python scripts/build_profile.py
+
+      - name: Refresh stats card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/update_telemetry.py
 
-      - name: Commit updated README if changed
+      - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet README.md; then
-            git add README.md
-            git commit -m "chore: sync github snapshot badges"
+          git add assets README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild profile assets"
             git push
           fi

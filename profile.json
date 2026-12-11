@@ -1,0 +1,97 @@
+{
+  "identity": {
+    "name": "Theja",
+    "kana": "テジャ",
+    "handle": "madebyTheja",
+    "role": "AI Product Engineer · Founder of GRAVIT",
+    "location": "KURNOOL, IN",
+    "timezone": "UTC+5:30",
+    "rotating": ["AI agents", "3D web worlds", "motion systems", "desktop apps"],
+    "ticker": [
+      "B.TECH CSE (AI) · RUCE '27",
+      "FOUNDER · GRAVIT",
+      "AGENTS · 3D WEB · MOTION · APPS",
+      "設計 × 工学",
+      "OPEN TO SWE / AI INTERNSHIPS",
+      "ものづくり — THE CRAFT OF MAKING"
+    ]
+  },
+  "theme": {
+    "space": "#0A0A0F",
+    "panel": "#101019",
+    "line": "#26263A",
+    "ember": "#FF6A39",
+    "field": "#6E7BFF",
+    "nova": "#F8F8F0",
+    "muted": "#9A9AB0",
+    "accounts": ["madebyTheja", "Deadmonster-a1"]
+  },
+  "projects": [
+    {
+      "slug": "axel",
+      "name": "Axel",
+      "kind": "AI AGENT",
+      "status": "IN BUILD",
+      "glyph": "wave",
+      "accent": "ember",
+      "tagline": "Local-first Windows AI agent with voice, long-term memory and permission-tiered actions.",
+      "stack": ["FastAPI", "Redis Streams", "ChromaDB", "Ollama", "Electron"],
+      "repo": ""
+    },
+    {
+      "slug": "asci-academy",
+      "name": "ASCI Academy",
+      "kind": "EDTECH PLATFORM",
+      "status": "LIVE",
+      "glyph": "book",
+      "accent": "field",
+      "tagline": "Learning platform for code and AI: courses, live classes, practice and an AI study companion.",
+      "stack": ["Next.js", "Supabase", "Three.js", "Razorpay"],
+      "repo": "https://github.com/Deadmonster-a1/Asci_academy"
+    },
+    {
+      "slug": "x-notch",
+      "name": "X-Notch",
+      "kind": "WINDOWS APP",
+      "status": "v0.9.0",
+      "glyph": "notch",
+      "accent": "nova",
+      "tagline": "A Dynamic-Island-style notch for Windows, extensible through a plugin SDK.",
+      "stack": [".NET 8", "WPF", "C#", "Plugin SDK", "GPL-3.0"],
+      "repo": ""
+    },
+    {
+      "slug": "insparx",
+      "name": "InsparX",
+      "kind": "INSURTECH",
+      "status": "IN BUILD",
+      "glyph": "shield",
+      "accent": "ember",
+      "tagline": "Parametric micro-insurance for India's gig delivery and ride workers.",
+      "stack": ["Web app", "Parametric triggers", "Gig economy"],
+      "repo": ""
+    },
+    {
+      "slug": "gx-player",
+      "name": "GX Player",
+      "kind": "MEDIA APP · GRAVIT",
+      "status": "IN BUILD",
+      "glyph": "play",
+      "accent": "field",
+      "tagline": "A fast local video player with encrypted watch-together jams you join by code.",
+      "stack": ["Video", "Watch-together", "E2E encrypted"],
+      "repo": ""
+    },
+    {
+      "slug": "sentinel-x",
+      "name": "Sentinel-X",
+      "kind": "AI × BIOTECH",
+      "status": "PROTOTYPE",
+      "glyph": "hex",
+      "accent": "nova",
+      "tagline": "AI antimicrobial-resistance prediction and visualisation, pitched to BIRAC BIG.",
+      "stack": ["React", "TypeScript", "Gemini API", "Python"],
+      "repo": "https://github.com/Deadmonster-a1/Bio_Guard-AI"
+    }
+  ]
+}
