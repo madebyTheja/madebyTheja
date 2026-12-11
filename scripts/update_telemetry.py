@@ -68,7 +68,7 @@ def collect_metrics(username: str) -> dict[str, str]:
 def badge(label: str, value: str, color: str) -> str:
     l_enc = urllib.parse.quote(label, safe="")
     v_enc = urllib.parse.quote(value, safe="")
-    return f'<img src="https://img.shields.io/badge/{l_enc}-{v_enc}-{color}?style=for-the-badge&labelColor=11131B" alt="{label}: {value}" />'
+    return f'<img src="https://img.shields.io/badge/{l_enc}-{v_enc}-{color}?style=for-the-badge&labelColor=090B12" alt="{label}: {value}" />'
 
 
 def build_block(m: dict[str, str]) -> str:
@@ -76,10 +76,10 @@ def build_block(m: dict[str, str]) -> str:
         [
             START_MARKER,
             '<p align="center">',
-            f'  {badge("Public Repos", m["repos"], "E62429")}',
-            f'  {badge("Stars", m["stars"], "06B6D4")}',
-            f'  {badge("Followers", m["followers"], "27272A")}',
-            f'  {badge("Top Language", m["top_lang"], "E62429")}',
+            f'  {badge("Public Repos", m["repos"], "FF003C")}',
+            f'  {badge("Stars", m["stars"], "00F0FF")}',
+            f'  {badge("Followers", m["followers"], "FCEE09")}',
+            f'  {badge("Top Language", m["top_lang"], "FF003C")}',
             "</p>",
             f'<p align="center"><sub>Auto-synced via GitHub Actions · Last updated {m["synced_at"]}</sub></p>',
             END_MARKER,
