@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Focus Areas">
+  <style>
+    .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <rect width="1200" height="280" fill="#09090B"/>
+
+  <!-- Card 1: AI Systems & Agents -->
+  <g transform="translate(0, 0)">
+    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
+    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
+    <circle cx="38" cy="38" r="6" fill="none" stroke="#60A5FA" stroke-width="2"/>
+    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">AI Systems, Agents &amp; Automation</text>
+    <text x="68" y="55" class="mono" font-size="11" fill="#60A5FA">AGENTS · MCP · WORKFLOWS</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Designing multi-agent workflows, tool-calling pipelines, and practical automation systems.</text>
+    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Python · LLM Orchestration · n8n · Tooling</text>
+  </g>
+
+  <!-- Card 2: Creative Coding, Motion & 3D Web -->
+  <g transform="translate(610, 0)">
+    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
+    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
+    <polygon points="38,29 47,45 29,45" fill="none" stroke="#34D399" stroke-width="2" stroke-linejoin="round"/>
+    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Creative Coding, Motion &amp; 3D Web</text>
+    <text x="68" y="55" class="mono" font-size="11" fill="#34D399">WEBGL · SHADERS · MOTION</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Crafting interactive 3D scenes, procedural animations, video pipelines, and kinetic UIs.</text>
+    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Three.js · GSAP · Remotion · Manim · Blender</text>
+  </g>
+
+  <!-- Card 3: Full-Stack Web & Desktop Apps -->
+  <g transform="translate(0, 148)">
+    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
+    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
+    <rect x="30" y="31" width="16" height="14" rx="2" fill="none" stroke="#A78BFA" stroke-width="2"/>
+    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Full-Stack Web &amp; Desktop Apps</text>
+    <text x="68" y="55" class="mono" font-size="11" fill="#A78BFA">WEB · APIS · NATIVE DESKTOP</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Shipping fast, reliable web applications, edge APIs, and native Windows desktop utilities.</text>
+    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">TypeScript · React · Next.js · Rust · C#</text>
+  </g>
+
+  <!-- Card 4: Open-Source Tools & Experiments -->
+  <g transform="translate(610, 148)">
+    <rect x="1" y="1" width="588" height="130" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
+    <rect x="22" y="22" width="32" height="32" rx="8" fill="#1E293B"/>
+    <path d="M 32 34 L 36 38 L 32 42 M 39 42 L 45 42" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"/>
+    <text x="68" y="37" class="sans" font-size="16" font-weight="600" fill="#FAFAFA">Open-Source Tools &amp; Experiments</text>
+    <text x="68" y="55" class="mono" font-size="11" fill="#F472B6">CLIS · LIBRARIES · R&amp;D</text>
+    <text x="22" y="88" class="sans" font-size="13.5" fill="#A1A1AA">Building developer CLIs, creative sandboxes, and rapid prototypes in public.</text>
+    <text x="22" y="110" class="mono" font-size="11.5" fill="#71717A">Developer Experience · Automation · Prototypes</text>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-name: Update Cyberpunk Telemetry HUD
+name: Update GitHub Overview
 
 on:
   schedule:
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  update-hud:
+  update-overview:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,18 +25,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate telemetry HUD SVG
+      - name: Generate overview SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/update_telemetry.py
 
-      - name: Commit updated HUD if changed
+      - name: Commit updated SVG if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet assets/telemetry-hud.svg; then
-            git add assets/telemetry-hud.svg
-            git commit -m "chore(hud): sync live cyberpunk telemetry"
+          if ! git diff --quiet assets/telemetry.svg; then
+            git add assets/telemetry.svg
+            git commit -m "chore: sync github overview metrics"
             git push
           fi

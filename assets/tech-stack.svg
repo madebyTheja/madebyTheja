@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 252" width="1200" height="252" role="img" aria-label="Tech Stack">
+  <style>
+    .sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <rect width="1200" height="252" rx="10" fill="#11131A" stroke="#27272A" stroke-width="1.2"/>
+
+  <!-- Column 1: Languages -->
+  <g transform="translate(24, 24)">
+    <text x="0" y="16" class="mono" font-size="12" font-weight="600" fill="#71717A" letter-spacing="1">LANGUAGES</text>
+    <line x1="0" y1="28" x2="262" y2="28" stroke="#27272A"/>
+    <g transform="translate(0, 42)" class="sans" font-size="13.5" font-weight="500" fill="#E4E4E7">
+      <rect x="0" y="0" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="20">TypeScript / JavaScript</text>
+      <rect x="0" y="36" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="56">Python</text>
+      <rect x="0" y="72" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="92">Rust</text>
+      <rect x="0" y="108" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="128">C# / .NET</text>
+      <rect x="0" y="144" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="164">GLSL · SQL · Bash</text>
+    </g>
+  </g>
+
+  <!-- Column 2: AI & Automation -->
+  <g transform="translate(320, 24)">
+    <text x="0" y="16" class="mono" font-size="12" font-weight="600" fill="#71717A" letter-spacing="1">AI &amp; AUTOMATION</text>
+    <line x1="0" y1="28" x2="262" y2="28" stroke="#27272A"/>
+    <g transform="translate(0, 42)" class="sans" font-size="13.5" font-weight="500" fill="#E4E4E7">
+      <rect x="0" y="0" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="20">Multi-Agent Systems</text>
+      <rect x="0" y="36" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="56">MCP &amp; Tool Pipelines</text>
+      <rect x="0" y="72" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="92">LLM Orchestration</text>
+      <rect x="0" y="108" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="128">n8n &amp; Workflow Ops</text>
+      <rect x="0" y="144" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="164">Generative Video &amp; Audio</text>
+    </g>
+  </g>
+
+  <!-- Column 3: Motion & 3D -->
+  <g transform="translate(616, 24)">
+    <text x="0" y="16" class="mono" font-size="12" font-weight="600" fill="#71717A" letter-spacing="1">MOTION &amp; 3D</text>
+    <line x1="0" y1="28" x2="262" y2="28" stroke="#27272A"/>
+    <g transform="translate(0, 42)" class="sans" font-size="13.5" font-weight="500" fill="#E4E4E7">
+      <rect x="0" y="0" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="20">Three.js / WebGL</text>
+      <rect x="0" y="36" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="56">GSAP / Framer Motion</text>
+      <rect x="0" y="72" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="92">Remotion / Manim</text>
+      <rect x="0" y="108" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="128">Blender Pipelines</text>
+      <rect x="0" y="144" width="262" height="30" rx="6" fill="#18181B"/><text x="12" y="164">Canvas &amp; SVG Engines</text>
+    </g>
+  </g>
+
+  <!-- Column 4: Web & Infrastructure -->
+  <g transform="translate(912, 24)">
+    <text x="0" y="16" class="mono" font-size="12" font-weight="600" fill="#71717A" letter-spacing="1">WEB &amp; SYSTEMS</text>
+    <line x1="0" y1="28" x2="264" y2="28" stroke="#27272A"/>
+    <g transform="translate(0, 42)" class="sans" font-size="13.5" font-weight="500" fill="#E4E4E7">
+      <rect x="0" y="0" width="264" height="30" rx="6" fill="#18181B"/><text x="12" y="20">React / Next.js</text>
+      <rect x="0" y="36" width="264" height="30" rx="6" fill="#18181B"/><text x="12" y="56">Node.js / FastAPI</text>
+      <rect x="0" y="72" width="264" height="30" rx="6" fill="#18181B"/><text x="12" y="92">Cloudflare Workers</text>
+      <rect x="0" y="108" width="264" height="30" rx="6" fill="#18181B"/><text x="12" y="128">Docker &amp; GitHub Actions</text>
+      <rect x="0" y="144" width="264" height="30" rx="6" fill="#18181B"/><text x="12" y="164">WinUI &amp; Desktop Apps</text>
+    </g>
+  </g>
+</svg>
