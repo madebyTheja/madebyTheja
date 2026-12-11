@@ -25,18 +25,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate overview SVG
+      - name: Update README telemetry badges
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/update_telemetry.py
 
-      - name: Commit updated SVG if changed
+      - name: Commit updated README if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet assets/telemetry.svg; then
-            git add assets/telemetry.svg
-            git commit -m "chore: sync github overview metrics"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: sync github snapshot badges"
             git push
           fi

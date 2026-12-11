@@ -1,31 +1,90 @@
 <div align="center">
 
 <a href="https://github.com/madebyTheja">
-  <img src="./assets/hero.svg" width="100%" alt="madebyTheja — Marvel Comics Profile Cover" />
+  <img src="./assets/hero.svg" width="100%" alt="madebyTheja — Marvel Spider-Verse NYC Skyline Cover" />
 </a>
 
-<br />
+<br /><br />
 
-<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-E62429?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=090B12" alt="Repositories" /></a>
-<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-FACC15?style=for-the-badge&logo=githubsponsors&logoColor=FACC15&labelColor=090B12" alt="Starred" /></a>
-<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow-38BDF8?style=for-the-badge&logo=rss&logoColor=38BDF8&labelColor=090B12" alt="Follow" /></a>
+<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/Repositories-E62429?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=11131B" alt="Repositories" /></a>
+<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/Starred-06B6D4?style=for-the-badge&logo=githubsponsors&logoColor=06B6D4&labelColor=11131B" alt="Starred" /></a>
+<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/Follow_%40madebyTheja-18181B?style=for-the-badge&logo=rss&logoColor=E62429&labelColor=11131B" alt="Follow" /></a>
 
 </div>
 
-### What I Build
+<br />
 
-<img src="./assets/focus-areas.svg" width="100%" alt="What I Build" />
+### About Me
 
-### Tools & Tech
-
-<img src="./assets/tech-stack.svg" width="100%" alt="Tools and Tech" />
-
-### GitHub Stats
-
-<img src="./assets/telemetry.svg" width="100%" alt="GitHub Stats" />
+Hi, I'm **Theja** (`@madebyTheja`). I build practical **AI agent systems**, expressive **3D & motion web experiences**, **full-stack & desktop software**, and **open-source developer tools**.
 
 ---
 
+### What I Build
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>AI Agents &amp; Automation</strong><br /><br />
+      Designing autonomous multi-agent workflows, MCP tool integrations, and smart automation pipelines.<br /><br />
+      <code>Python</code> <code>LLM Agents</code> <code>MCP</code> <code>n8n</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>3D Web &amp; Motion Graphics</strong><br /><br />
+      Crafting interactive WebGL worlds, smooth kinetic UI animations, and programmatic video tools.<br /><br />
+      <code>Three.js</code> <code>WebGL</code> <code>GSAP</code> <code>Remotion</code> <code>Blender</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Full-Stack &amp; Desktop Apps</strong><br /><br />
+      Shipping responsive web platforms, fast backend APIs, and native desktop utilities.<br /><br />
+      <code>TypeScript</code> <code>React</code> <code>Next.js</code> <code>Rust</code> <code>C#</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Open-Source Tools &amp; Labs</strong><br /><br />
+      Building developer CLIs, creative coding sandboxes, and experimental prototypes in public.<br /><br />
+      <code>CLIs</code> <code>Developer Tools</code> <code>R&amp;D</code>
+    </td>
+  </tr>
+</table>
+
+---
+
+### Tech Stack
+
+**Languages**  
+![TypeScript](https://img.shields.io/badge/TypeScript-18181B?style=flat-square&logo=typescript&logoColor=3178C6)
+![Python](https://img.shields.io/badge/Python-18181B?style=flat-square&logo=python&logoColor=3776AB)
+![Rust](https://img.shields.io/badge/Rust-18181B?style=flat-square&logo=rust&logoColor=FFFFFF)
+![C#](https://img.shields.io/badge/C%23_%2F_.NET-18181B?style=flat-square&logo=dotnet&logoColor=A78BFA)
+![JavaScript](https://img.shields.io/badge/JavaScript-18181B?style=flat-square&logo=javascript&logoColor=F7DF1E)
+
+**AI, 3D & Motion**  
+![Three.js](https://img.shields.io/badge/Three.js-18181B?style=flat-square&logo=threedotjs&logoColor=FFFFFF)
+![WebGL](https://img.shields.io/badge/WebGL-18181B?style=flat-square&logo=webgl&logoColor=E62429)
+![Blender](https://img.shields.io/badge/Blender-18181B?style=flat-square&logo=blender&logoColor=F5792A)
+![n8n](https://img.shields.io/badge/n8n-18181B?style=flat-square&logo=n8n&logoColor=EA4B71)
+
+**Web, Cloud & Tooling**  
+![React](https://img.shields.io/badge/React-18181B?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-18181B?style=flat-square&logo=nextdotjs&logoColor=FFFFFF)
+![Node.js](https://img.shields.io/badge/Node.js-18181B?style=flat-square&logo=nodedotjs&logoColor=339933)
+![FastAPI](https://img.shields.io/badge/FastAPI-18181B?style=flat-square&logo=fastapi&logoColor=009688)
+![Cloudflare](https://img.shields.io/badge/Cloudflare_Workers-18181B?style=flat-square&logo=cloudflareworkers&logoColor=F38020)
+![Docker](https://img.shields.io/badge/Docker-18181B?style=flat-square&logo=docker&logoColor=2496ED)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-18181B?style=flat-square&logo=githubactions&logoColor=2088FF)
+
+---
+
+### GitHub Snapshot
+
+<!-- TELEMETRY:START -->
 <p align="center">
-  <strong>Made by <a href="https://github.com/madebyTheja">@madebyTheja</a> · Feel free to explore my repositories or reach out to collaborate.</strong>
+  <img src="https://img.shields.io/badge/Public%20Repos-1-E62429?style=for-the-badge&labelColor=11131B" alt="Public Repos: 1" />
+  <img src="https://img.shields.io/badge/Stars-0-06B6D4?style=for-the-badge&labelColor=11131B" alt="Stars: 0" />
+  <img src="https://img.shields.io/badge/Followers-0-27272A?style=for-the-badge&labelColor=11131B" alt="Followers: 0" />
+  <img src="https://img.shields.io/badge/Top%20Language-Python-E62429?style=for-the-badge&labelColor=11131B" alt="Top Language: Python" />
 </p>
+<p align="center"><sub>Auto-synced via GitHub Actions · Last updated 2026-12-11 11:12 UTC</sub></p>
+<!-- TELEMETRY:END -->

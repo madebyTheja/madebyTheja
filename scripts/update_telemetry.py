@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Generate assets/telemetry.svg from live GitHub REST API metrics."""
+"""Update the live GitHub Snapshot badges inside README.md."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "madebyTheja")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry.svg"
+README_PATH = Path(__file__).resolve().parent.parent / "README.md"
+
+START_MARKER = "<!-- TELEMETRY:START -->"
+END_MARKER = "<!-- TELEMETRY:END -->"
 
 
 def fetch_json(url: str) -> object:
@@ -41,7 +45,9 @@ def collect_metrics(username: str) -> dict[str, str]:
 
     public_repos = int(user.get("public_repos") or 0)
     followers = int(user.get("followers") or 0)
-    total_stars = sum(int(r.get("stargazers_count") or 0) for r in repos if isinstance(r, dict))
+    total_stars = sum(
+        int(r.get("stargazers_count") or 0) for r in repos if isinstance(r, dict)
+    )
 
     langs = Counter(
         str(r["language"])
@@ -54,63 +60,31 @@ def collect_metrics(username: str) -> dict[str, str]:
         "repos": str(public_repos),
         "stars": str(total_stars),
         "followers": str(followers),
-        "top_lang": escape(top_lang[:14]),
+        "top_lang": top_lang,
         "synced_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
 
 
-def render_svg(metrics: dict[str, str]) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-label="GitHub Stats - Marvel Comics Panels">
-  <style>
-    .comic {{ font-family: 'Impact', 'Arial Black', 'Segoe UI', system-ui, sans-serif; }}
-    .sans {{ font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-  </style>
+def badge(label: str, value: str, color: str) -> str:
+    l_enc = urllib.parse.quote(label, safe="")
+    v_enc = urllib.parse.quote(value, safe="")
+    return f'<img src="https://img.shields.io/badge/{l_enc}-{v_enc}-{color}?style=for-the-badge&labelColor=11131B" alt="{label}: {value}" />'
 
-  <rect x="4" y="4" width="1192" height="172" rx="8" fill="#000000"/>
-  <rect x="0" y="0" width="1192" height="172" rx="8" fill="#10141F" stroke="#2D3548" stroke-width="2.2"/>
 
-  <!-- Public Repos -->
-  <g transform="translate(22, 20)">
-    <rect x="0" y="0" width="268" height="100" rx="6" fill="#181D2B" stroke="#E62429" stroke-width="1.8"/>
-    <rect x="0" y="0" width="268" height="24" rx="4" fill="#E62429"/>
-    <text x="14" y="16" class="mono" font-size="11.5" font-weight="800" fill="#FFFFFF">PUBLIC REPOS</text>
-    <text x="16" y="76" class="comic" font-size="38" fill="#FFFFFF" letter-spacing="1">{metrics["repos"]}</text>
-  </g>
-
-  <!-- Stars -->
-  <g transform="translate(314, 20)">
-    <rect x="0" y="0" width="268" height="100" rx="6" fill="#181D2B" stroke="#FACC15" stroke-width="1.8"/>
-    <rect x="0" y="0" width="268" height="24" rx="4" fill="#FACC15"/>
-    <text x="14" y="16" class="mono" font-size="11.5" font-weight="800" fill="#090B12">STARS EARNED</text>
-    <text x="16" y="76" class="comic" font-size="38" fill="#FFFFFF" letter-spacing="1">{metrics["stars"]}</text>
-  </g>
-
-  <!-- Followers -->
-  <g transform="translate(606, 20)">
-    <rect x="0" y="0" width="268" height="100" rx="6" fill="#181D2B" stroke="#38BDF8" stroke-width="1.8"/>
-    <rect x="0" y="0" width="268" height="24" rx="4" fill="#38BDF8"/>
-    <text x="14" y="16" class="mono" font-size="11.5" font-weight="800" fill="#090B12">FOLLOWERS</text>
-    <text x="16" y="76" class="comic" font-size="38" fill="#FFFFFF" letter-spacing="1">{metrics["followers"]}</text>
-  </g>
-
-  <!-- Top Language -->
-  <g transform="translate(898, 20)">
-    <rect x="0" y="0" width="272" height="100" rx="6" fill="#181D2B" stroke="#F4F4F5" stroke-width="1.8"/>
-    <rect x="0" y="0" width="272" height="24" rx="4" fill="#F4F4F5"/>
-    <text x="14" y="16" class="mono" font-size="11.5" font-weight="800" fill="#090B12">TOP LANGUAGE</text>
-    <text x="16" y="74" class="comic" font-size="30" fill="#FACC15" letter-spacing="1">{metrics["top_lang"]}</text>
-  </g>
-
-  <!-- High-Contrast Footer Sync Metadata -->
-  <text x="22" y="150" class="mono" font-size="12" font-weight="600" fill="#E4E4E7">
-    @{escape(USERNAME)} · Updated {metrics["synced_at"]}
-  </text>
-  <text x="1170" y="150" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#94A3B8">
-    Auto-updated via GitHub Actions
-  </text>
-</svg>
-"""
+def build_block(m: dict[str, str]) -> str:
+    return "\n".join(
+        [
+            START_MARKER,
+            '<p align="center">',
+            f'  {badge("Public Repos", m["repos"], "E62429")}',
+            f'  {badge("Stars", m["stars"], "06B6D4")}',
+            f'  {badge("Followers", m["followers"], "27272A")}',
+            f'  {badge("Top Language", m["top_lang"], "E62429")}',
+            "</p>",
+            f'<p align="center"><sub>Auto-synced via GitHub Actions · Last updated {m["synced_at"]}</sub></p>',
+            END_MARKER,
+        ]
+    )
 
 
 def main() -> None:
@@ -124,9 +98,18 @@ def main() -> None:
             "top_lang": "Polyglot",
             "synced_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         }
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(render_svg(metrics), encoding="utf-8")
-    print(f"Updated {OUTPUT_PATH} for @{USERNAME}: {metrics}")
+
+    content = README_PATH.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER), re.DOTALL
+    )
+    new_block = build_block(metrics)
+    if pattern.search(content):
+        updated = pattern.sub(new_block, content)
+    else:
+        updated = content.rstrip() + "\n\n" + new_block + "\n"
+    README_PATH.write_text(updated, encoding="utf-8")
+    print(f"Updated {README_PATH} telemetry for @{USERNAME}: {metrics}")
 
 
 if __name__ == "__main__":
