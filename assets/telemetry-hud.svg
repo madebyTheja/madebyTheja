@@ -88,7 +88,7 @@
 
   <!-- Bottom Sync Strip -->
   <text x="214" y="198" class="mono" font-size="10.5" fill="#8C8374" letter-spacing="1.2">
-    LAST_SYNC: <tspan fill="#F3D578">2026-12-11 10:03 UTC</tspan>  <tspan fill="#22D3EE">//</tspan>  AUTO-SYNCED VIA GITHUB ACTIONS
+    LAST_SYNC: <tspan fill="#F3D578">2026-12-11 10:04 UTC</tspan>  <tspan fill="#22D3EE">//</tspan>  AUTO-SYNCED VIA GITHUB ACTIONS
   </text>
 
   <!-- Subtle Gold + Cyan Signal Equalizer -->
