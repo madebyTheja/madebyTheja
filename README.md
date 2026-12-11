@@ -1,53 +1,53 @@
 <div align="center">
 
-<!-- HERO CYBERDECK BANNER -->
+<!-- ROYAL CLASSIC + 20% CYBERPUNK HERO BANNER -->
 <a href="https://github.com/madebyTheja">
-  <img src="./assets/hero-cyberpunk.svg" width="100%" alt="madebyTheja — Night City Neon Cyberpunk Profile" />
+  <img src="./assets/hero-banner.svg" width="100%" alt="madebyTheja — Royal Classic & Cybernetic Engineering Profile" />
 </a>
 
 <br />
 
-<!-- QUICK UPLINK NAVIGATION -->
-<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/01_REPOSITORIES-OPEN_GRID-00F0FF?style=for-the-badge&logo=github&logoColor=00F0FF&labelColor=0B1120" alt="Repositories" /></a>
-<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/02_STARRED_NODES-INSPECT-FCEE09?style=for-the-badge&logo=probot&logoColor=FCEE09&labelColor=0B1120" alt="Starred Nodes" /></a>
-<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/03_NETRUNNERS-CONNECT-FF003C?style=for-the-badge&logo=rss&logoColor=FF003C&labelColor=0B1120" alt="Followers" /></a>
+<!-- QUICK NAVIGATION (ROYAL GOLD, BURGUNDY & CYBER CYAN) -->
+<a href="https://github.com/madebyTheja?tab=repositories"><img src="https://img.shields.io/badge/I._ARCHIVES-REPOSITORIES-D4AF37?style=for-the-badge&logo=github&logoColor=D4AF37&labelColor=0B1120" alt="Repositories" /></a>
+<a href="https://github.com/madebyTheja?tab=stars"><img src="https://img.shields.io/badge/II._CURATED-STARRED_WORKS-8B1E3F?style=for-the-badge&logo=probot&logoColor=F3D578&labelColor=0B1120" alt="Starred Works" /></a>
+<a href="https://github.com/madebyTheja?tab=followers"><img src="https://img.shields.io/badge/III._UPLINK-FOLLOW_NODE-22D3EE?style=for-the-badge&logo=rss&logoColor=22D3EE&labelColor=0B1120" alt="Followers" /></a>
 
 <br /><br />
 
-<!-- 0x01 // NEURAL DOSSIER & CORE DOMAINS -->
-<img src="./assets/divider-01.svg" width="100%" alt="0x01 // Neural Dossier" />
+<!-- I · ROYAL DOSSIER & CORE DOMAINS -->
+<img src="./assets/divider-01.svg" width="100%" alt="I · Royal Dossier" />
 <br />
-<img src="./assets/neural-terminal.svg" width="100%" alt="Netrunner Dossier and Core Domains" />
+<img src="./assets/royal-dossier.svg" width="100%" alt="Sovereign Dossier and Core Domains" />
 
 <br /><br />
 
-<!-- 0x02 // CYBERWARE ARSENAL -->
-<img src="./assets/divider-02.svg" width="100%" alt="0x02 // Cyberware Arsenal" />
+<!-- II · IMPERIAL ARSENAL -->
+<img src="./assets/divider-02.svg" width="100%" alt="II · Imperial Arsenal" />
 <br />
-<img src="./assets/tech-arsenal.svg" width="100%" alt="Cyberware Tech Arsenal" />
+<img src="./assets/royal-arsenal.svg" width="100%" alt="Imperial Arsenal Tech Loadout" />
 
 <br /><br />
 
-<!-- 0x03 // LIVE GRID TELEMETRY -->
-<img src="./assets/divider-03.svg" width="100%" alt="0x03 // Live Grid Telemetry" />
+<!-- III · LIVE TELEMETRY -->
+<img src="./assets/divider-03.svg" width="100%" alt="III · Live Telemetry" />
 <br />
-<img src="./assets/telemetry-hud.svg" width="100%" alt="Live GitHub Telemetry HUD" />
+<img src="./assets/telemetry-hud.svg" width="100%" alt="Live GitHub Sovereign Telemetry" />
 
 <br />
 
-<!-- INTERACTIVE COLLAPSIBLE MANIFESTO -->
+<!-- INTERACTIVE COLLAPSIBLE CODEX -->
 <details>
-  <summary><code>&gt; [ DECRYPT // SYSTEM_MANIFESTO.LOG ]</code></summary>
+  <summary><code>&gt; [ UNSEAL // SOVEREIGN_CODEX.LOG ]</code></summary>
   <br />
 
 ```text
 ========================================================================
-  [NODE]       :: @madebyTheja // Night City Engineering Lab
-  [FOCUS_01]   :: Autonomous AI Agents, MCP Tooling & Automation Ops
-  [FOCUS_02]   :: Motion Graphics, WebGL, Shaders & Kinetic 3D Web
-  [FOCUS_03]   :: Full-Stack TypeScript/Python & Native Rust/C# Tools
-  [FOCUS_04]   :: Open-Source Experiments & Developer Cyberdecks
-  [PRINCIPLE]  :: High craft, zero bloat, kinetic clarity.
+  [HOUSE]      :: @madebyTheja // Royal Cybernetics & Software Atelier
+  [CHAPTER_I]  :: Autonomous AI Agents, MCP Tooling & Automation Ops
+  [CHAPTER_II] :: Motion Graphics, WebGL, Shaders & Kinetic 3D Web
+  [CHAPTER_III]:: Full-Stack TypeScript/Python & Native Rust/C# Tools
+  [CHAPTER_IV] :: Open-Source Experiments & Developer Cyberdecks
+  [ETHOS]      :: Classical craft on the surface; cybernetic rigor below.
 ========================================================================
 ```
 
@@ -55,7 +55,7 @@
 
 <br />
 
-<!-- FOOTER UPLINK -->
-<img src="./assets/footer-uplink.svg" width="100%" alt="End of Transmission" />
+<!-- FOOTER CREST -->
+<img src="./assets/footer-crest.svg" width="100%" alt="Crafted with Sovereign Precision" />
 
 </div>

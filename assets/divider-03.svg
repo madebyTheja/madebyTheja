@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="Section 03 Grid Telemetry Divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 42" width="1200" height="42" role="img" aria-label="Section III Sovereign Telemetry">
   <style>
-    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .serif { font-family: 'Cinzel', 'Playfair Display', 'Georgia', serif; font-weight: 700; }
   </style>
-  <rect width="1200" height="40" fill="#05060A"/>
-  <path d="M 12 20 L 42 20 L 54 10 L 326 10 L 338 20 L 1188 20" fill="none" stroke="#FCEE09" stroke-opacity="0.45" stroke-width="1.5"/>
-  <polygon points="56,8 324,8 334,20 324,32 56,32 46,20" fill="#121107" stroke="#FCEE09" stroke-width="1.4"/>
-  <rect x="18" y="16" width="14" height="8" fill="#00F0FF"/>
-  <text x="190" y="24" text-anchor="middle" class="mono" font-size="12" fill="#FCEE09" letter-spacing="2">0x03 // GRID_TELEMETRY</text>
-  <circle cx="346" cy="20" r="3" fill="#FCEE09">
-    <animate attributeName="cx" values="346;1180;346" dur="5s" repeatCount="indefinite"/>
+  <rect width="1200" height="42" fill="#05070D"/>
+  <line x1="20" y1="21" x2="430" y2="21" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="770" y1="21" x2="1180" y2="21" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1"/>
+  <polygon points="20,21 26,17 32,21 26,25" fill="#D4AF37"/>
+  <polygon points="1168,21 1174,17 1180,21 1174,25" fill="#D4AF37"/>
+
+  <circle cx="40" cy="21" r="2.2" fill="#22D3EE" fill-opacity="0.85">
+    <animate attributeName="cx" values="40;422;40" dur="5.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="1182" y="14" text-anchor="end" class="mono" font-size="9.5" fill="#475569" letter-spacing="1.5">SYS.NODE // 03</text>
+  <circle cx="1160" cy="21" r="2.2" fill="#22D3EE" fill-opacity="0.85">
+    <animate attributeName="cx" values="1160;778;1160" dur="5.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <rect x="440" y="6" width="320" height="30" rx="2" fill="#0B1120" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.1"/>
+  <text x="600" y="25" text-anchor="middle" class="serif" font-size="13" fill="#F3D578" letter-spacing="3.5">
+    III · LIVE TELEMETRY
+  </text>
 </svg>

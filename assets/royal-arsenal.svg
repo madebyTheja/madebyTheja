@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Imperial Arsenal Tech Loadout">
+  <defs>
+    <linearGradient id="armoryBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090D18"/>
+      <stop offset="100%" stop-color="#06080F"/>
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A7B2C"/>
+      <stop offset="100%" stop-color="#F3D578"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .serif { font-family: 'Cinzel', 'Playfair Display', 'Georgia', serif; font-weight: 700; }
+    .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes shimmer { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+    .shimmer { animation: shimmer 2.8s ease-in-out infinite; }
+  </style>
+
+  <rect width="1200" height="320" fill="#05070D"/>
+  <rect x="12" y="8" width="1176" height="304" rx="3" fill="url(#armoryBg)" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.3"/>
+  <rect x="18" y="14" width="1164" height="292" rx="2" fill="none" stroke="#D4AF37" stroke-opacity="0.18" stroke-width="0.8"/>
+
+  <!-- Top Header -->
+  <text x="34" y="38" class="mono" font-size="11.5" font-weight="700" fill="#D4AF37" letter-spacing="2.2">
+    IMPERIAL_ARSENAL <tspan fill="#22D3EE">//</tspan> CURATED_DISCIPLINES
+  </text>
+  <text x="1166" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#8C8374" letter-spacing="1.4">
+    IV ORDERS · XX INSTRUMENTS
+  </text>
+  <line x1="32" y1="49" x2="1168" y2="49" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
+
+  <!-- COLUMN I: LANGUAGES (GOLD) -->
+  <g transform="translate(32, 64)">
+    <rect x="0" y="0" width="270" height="232" rx="2" fill="#0B101D" stroke="#D4AF37" stroke-opacity="0.42" stroke-width="1"/>
+    <rect x="0" y="0" width="270" height="30" fill="#D4AF37" fill-opacity="0.10"/>
+    <text x="14" y="20" class="serif" font-size="11.5" fill="#F3D578" letter-spacing="1.8">I · LANGUAGES</text>
+
+    <g transform="translate(14, 44)" class="sans" font-size="12">
+      <rect x="0" y="0" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="19" fill="#F8F4EA">TypeScript / JS</text>
+      <rect x="184" y="12" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="12" width="43" height="6" rx="1" fill="url(#goldFill)" class="shimmer"/>
+
+      <rect x="0" y="38" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="57" fill="#F8F4EA">Python</text>
+      <rect x="184" y="50" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="50" width="44" height="6" rx="1" fill="url(#goldFill)" class="shimmer"/>
+
+      <rect x="0" y="76" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="95" fill="#F8F4EA">Rust</text>
+      <rect x="184" y="88" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="88" width="34" height="6" rx="1" fill="url(#goldFill)"/>
+
+      <rect x="0" y="114" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="133" fill="#F8F4EA">C# / .NET</text>
+      <rect x="184" y="126" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="126" width="37" height="6" rx="1" fill="url(#goldFill)"/>
+
+      <rect x="0" y="152" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="171" fill="#F8F4EA">GLSL / SQL / Bash</text>
+      <rect x="184" y="164" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="164" width="39" height="6" rx="1" fill="url(#goldFill)"/>
+    </g>
+  </g>
+
+  <!-- COLUMN II: AI & AGENTS (BURGUNDY + GOLD) -->
+  <g transform="translate(320, 64)">
+    <rect x="0" y="0" width="270" height="232" rx="2" fill="#100A12" stroke="#9E2A3B" stroke-opacity="0.65" stroke-width="1"/>
+    <rect x="0" y="0" width="270" height="30" fill="#8B1E3F" fill-opacity="0.22"/>
+    <text x="14" y="20" class="serif" font-size="11.5" fill="#F3D578" letter-spacing="1.8">II · AI &amp; AGENTS</text>
+
+    <g transform="translate(14, 44)" class="sans" font-size="12">
+      <rect x="0" y="0" width="242" height="30" rx="2" fill="#170E19" stroke="#9E2A3B" stroke-opacity="0.35"/>
+      <text x="12" y="19" fill="#F8F4EA">Multi-Agent Systems</text>
+      <rect x="184" y="12" width="46" height="6" rx="1" fill="#2A1822"/>
+      <rect x="184" y="12" width="44" height="6" rx="1" fill="#D4AF37" class="shimmer"/>
+
+      <rect x="0" y="38" width="242" height="30" rx="2" fill="#170E19" stroke="#9E2A3B" stroke-opacity="0.35"/>
+      <text x="12" y="57" fill="#F8F4EA">MCP &amp; Tool Pipelines</text>
+      <rect x="184" y="50" width="46" height="6" rx="1" fill="#2A1822"/>
+      <rect x="184" y="50" width="42" height="6" rx="1" fill="#D4AF37" class="shimmer"/>
+
+      <rect x="0" y="76" width="242" height="30" rx="2" fill="#170E19" stroke="#9E2A3B" stroke-opacity="0.35"/>
+      <text x="12" y="95" fill="#F8F4EA">LLM Orchestration</text>
+      <rect x="184" y="88" width="46" height="6" rx="1" fill="#2A1822"/>
+      <rect x="184" y="88" width="43" height="6" rx="1" fill="#D4AF37"/>
+
+      <rect x="0" y="114" width="242" height="30" rx="2" fill="#170E19" stroke="#9E2A3B" stroke-opacity="0.35"/>
+      <text x="12" y="133" fill="#F8F4EA">n8n / Workflow Ops</text>
+      <rect x="184" y="126" width="46" height="6" rx="1" fill="#2A1822"/>
+      <rect x="184" y="126" width="38" height="6" rx="1" fill="#D4AF37"/>
+
+      <rect x="0" y="152" width="242" height="30" rx="2" fill="#170E19" stroke="#9E2A3B" stroke-opacity="0.35"/>
+      <text x="12" y="171" fill="#F8F4EA">Gen Video / Audio</text>
+      <rect x="184" y="164" width="46" height="6" rx="1" fill="#2A1822"/>
+      <rect x="184" y="164" width="40" height="6" rx="1" fill="#D4AF37"/>
+    </g>
+  </g>
+
+  <!-- COLUMN III: MOTION & 3D (CHAMPAGNE GOLD) -->
+  <g transform="translate(608, 64)">
+    <rect x="0" y="0" width="270" height="232" rx="2" fill="#0B101D" stroke="#D4AF37" stroke-opacity="0.42" stroke-width="1"/>
+    <rect x="0" y="0" width="270" height="30" fill="#D4AF37" fill-opacity="0.10"/>
+    <text x="14" y="20" class="serif" font-size="11.5" fill="#F3D578" letter-spacing="1.8">III · MOTION &amp; 3D</text>
+
+    <g transform="translate(14, 44)" class="sans" font-size="12">
+      <rect x="0" y="0" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="19" fill="#F8F4EA">Three.js / WebGL</text>
+      <rect x="184" y="12" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="12" width="42" height="6" rx="1" fill="url(#goldFill)" class="shimmer"/>
+
+      <rect x="0" y="38" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="57" fill="#F8F4EA">GSAP / Framer Motion</text>
+      <rect x="184" y="50" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="50" width="43" height="6" rx="1" fill="url(#goldFill)" class="shimmer"/>
+
+      <rect x="0" y="76" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="95" fill="#F8F4EA">Remotion / Manim</text>
+      <rect x="184" y="88" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="88" width="40" height="6" rx="1" fill="url(#goldFill)"/>
+
+      <rect x="0" y="114" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="133" fill="#F8F4EA">Blender / 3D Pipelines</text>
+      <rect x="184" y="126" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="126" width="36" height="6" rx="1" fill="url(#goldFill)"/>
+
+      <rect x="0" y="152" width="242" height="30" rx="2" fill="#101729" stroke="#D4AF37" stroke-opacity="0.22"/>
+      <text x="12" y="171" fill="#F8F4EA">Canvas / SVG Engines</text>
+      <rect x="184" y="164" width="46" height="6" rx="1" fill="#1E293B"/>
+      <rect x="184" y="164" width="44" height="6" rx="1" fill="url(#goldFill)"/>
+    </g>
+  </g>
+
+  <!-- COLUMN IV: WEB & INFRA (20% CYBER CYAN ACCENT) -->
+  <g transform="translate(896, 64)">
+    <rect x="0" y="0" width="272" height="232" rx="2" fill="#08101C" stroke="#22D3EE" stroke-opacity="0.48" stroke-width="1"/>
+    <rect x="0" y="0" width="272" height="30" fill="#22D3EE" fill-opacity="0.10"/>
+    <text x="14" y="20" class="serif" font-size="11.5" fill="#67E8F9" letter-spacing="1.8">IV · WEB &amp; INFRA</text>
+
+    <g transform="translate(14, 44)" class="sans" font-size="12">
+      <rect x="0" y="0" width="244" height="30" rx="2" fill="#0C1726" stroke="#22D3EE" stroke-opacity="0.25"/>
+      <text x="12" y="19" fill="#F8F4EA">React / Next.js</text>
+      <rect x="186" y="12" width="46" height="6" rx="1" fill="#162536"/>
+      <rect x="186" y="12" width="43" height="6" rx="1" fill="#22D3EE" class="shimmer"/>
+
+      <rect x="0" y="38" width="244" height="30" rx="2" fill="#0C1726" stroke="#22D3EE" stroke-opacity="0.25"/>
+      <text x="12" y="57" fill="#F8F4EA">Node.js / FastAPI</text>
+      <rect x="186" y="50" width="46" height="6" rx="1" fill="#162536"/>
+      <rect x="186" y="50" width="42" height="6" rx="1" fill="#22D3EE" class="shimmer"/>
+
+      <rect x="0" y="76" width="244" height="30" rx="2" fill="#0C1726" stroke="#22D3EE" stroke-opacity="0.25"/>
+      <text x="12" y="95" fill="#F8F4EA">Cloudflare Workers</text>
+      <rect x="186" y="88" width="46" height="6" rx="1" fill="#162536"/>
+      <rect x="186" y="88" width="38" height="6" rx="1" fill="#22D3EE"/>
+
+      <rect x="0" y="114" width="244" height="30" rx="2" fill="#0C1726" stroke="#22D3EE" stroke-opacity="0.25"/>
+      <text x="12" y="133" fill="#F8F4EA">Docker / Git / CI</text>
+      <rect x="186" y="126" width="46" height="6" rx="1" fill="#162536"/>
+      <rect x="186" y="126" width="40" height="6" rx="1" fill="#22D3EE"/>
+
+      <rect x="0" y="152" width="244" height="30" rx="2" fill="#0C1726" stroke="#22D3EE" stroke-opacity="0.25"/>
+      <text x="12" y="171" fill="#F8F4EA">WinUI / Desktop Apps</text>
+      <rect x="186" y="164" width="46" height="6" rx="1" fill="#162536"/>
+      <rect x="186" y="164" width="36" height="6" rx="1" fill="#22D3EE"/>
+    </g>
+  </g>
+</svg>
