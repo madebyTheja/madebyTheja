@@ -299,7 +299,7 @@
       visibility: hidden;
       pointer-events: none;
       transform: scale(0.97);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
     .result-overlay.open {
       opacity: 1;
@@ -703,6 +703,7 @@
         resultMeta.textContent = `${left} ${scores.x} – ${scores.o} ${right} · ${scores.d} ${drawLabel}`;
         resultTimer = setTimeout(() => {
           resultOverlay.classList.add("open");
+          void resultOverlay.offsetWidth;
           resultRestartBtn.focus({ preventScroll: true });
         }, 380);
       }
