@@ -28,16 +28,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rebuild hero + project cards from profile.json
+      - name: Rebuild hero, play card, and project cards from profile.json
         run: python scripts/build_profile.py
 
       - name: Refresh stats card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_telemetry.py
-
-      - name: Re-render Spider-Grid board SVG
-        run: python scripts/play_game.py --render
 
       - name: Commit if anything changed
         run: |

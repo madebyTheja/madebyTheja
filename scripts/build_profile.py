@@ -225,12 +225,90 @@ def build_card(p: dict, proj: dict) -> str:
 '''
 
 
+def build_play_card(p: dict) -> str:
+    """Crisp clickable Spider-Grid preview card linking to the instant GitHub Pages game."""
+    t = p["theme"]
+    W, H = 1200, 268
+    x0, y0, cell, gap = 46, 30, 62, 8
+    sample = ["X", "", "O", "", "X", "", "O", "", "X"]
+    cells = []
+    for i, mark in enumerate(sample):
+        r, c = divmod(i, 3)
+        cx = x0 + c * (cell + gap)
+        cy = y0 + r * (cell + gap)
+        mx, my = cx + cell / 2, cy + cell / 2
+        if mark == "X":
+            cells.append(
+                f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="8" fill="#18080A" stroke="{t["red"]}" stroke-width="1.3"/>'
+                f'<path d="M{mx-13:.1f},{my-13:.1f} L{mx+13:.1f},{my+13:.1f} M{mx+13:.1f},{my-13:.1f} L{mx-13:.1f},{my+13:.1f}" '
+                f'stroke="{t["red"]}" stroke-width="5" stroke-linecap="square"/>'
+            )
+        elif mark == "O":
+            cells.append(
+                f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="8" fill="{t["space"]}" stroke="#3F3F46" stroke-width="1.2"/>'
+                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="14" fill="none" stroke="{t["white"]}" stroke-width="4.5"/>'
+            )
+        else:
+            cells.append(
+                f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="8" fill="{t["space"]}" stroke="{t["line"]}" stroke-width="1.2"/>'
+            )
+
+    # Diagonal winning line across cells 0 -> 4 -> 8
+    sx1, sy1 = x0 + cell / 2, y0 + cell / 2
+    sx2, sy2 = x0 + 2 * (cell + gap) + cell / 2, y0 + 2 * (cell + gap) + cell / 2
+    strike = (
+        f'<line x1="{sx1:.1f}" y1="{sy1:.1f}" x2="{sx2:.1f}" y2="{sy2:.1f}" stroke="{t["red"]}" stroke-width="8" stroke-linecap="round" stroke-opacity="0.4"/>'
+        f'<line x1="{sx1:.1f}" y1="{sy1:.1f}" x2="{sx2:.1f}" y2="{sy2:.1f}" stroke="{t["white"]}" stroke-width="2.2" stroke-linecap="round"/>'
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Spider-Grid: instant Tic-Tac-Toe game — play in browser, no sign-in required">
+  <defs>
+    <style>{font_css("sg500", "sg700", "mono500", "mono700")}</style>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
+    <radialGradient id="pg" cx="0.14" cy="0.5" r="0.4">
+      <stop offset="0" stop-color="{t["red"]}" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="{t["panel"]}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="{W}" height="{H}" fill="{t["panel"]}"/>
+    <rect width="{W}" height="{H}" fill="url(#pg)"/>
+    <rect x="0" y="0" width="3.5" height="{H}" fill="{t["red"]}"/>
+
+    {"".join(cells)}
+    {strike}
+
+    <line x1="290" y1="30" x2="290" y2="{H - 30}" stroke="{t["line"]}"/>
+
+    <text x="328" y="64" font-family="{MONO}" font-weight="500" font-size="12.5" letter-spacing="1.4" fill="{t["muted"]}">TIC-TAC-TOE  ·  VS BOT OR 2 PLAYERS</text>
+    <text x="328" y="122" font-family="{SANS}" font-weight="700" font-size="46" letter-spacing="-1.4" fill="{t["white"]}">Spider-Grid</text>
+    <text x="328" y="158" font-family="{SANS}" font-weight="500" font-size="17.5" fill="{t["text"]}">Instant browser game — no sign-in or issues required.</text>
+
+    <g transform="translate(328, 184)" font-family="{MONO}" font-weight="500" font-size="12.5">
+      <rect x="0" y="0" width="124" height="28" rx="6" fill="{t["space"]}" stroke="{t["line"]}"/>
+      <text x="62" y="18.5" text-anchor="middle" fill="{t["white"]}">Normal / Hard</text>
+      <rect x="134" y="0" width="96" height="28" rx="6" fill="{t["space"]}" stroke="{t["line"]}"/>
+      <text x="182" y="18.5" text-anchor="middle" fill="{t["white"]}">Keys 1–9</text>
+    </g>
+
+    <!-- Primary CTA Button -->
+    <g transform="translate(918, 108)">
+      <rect width="234" height="52" rx="10" fill="{t["red"]}"/>
+      <text x="117" y="32" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="14" letter-spacing="1.2" fill="{t["white"]}">PLAY NOW  &#8599;</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="13.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
+</svg>
+'''
+
+
 def main() -> None:
     p = load_profile()
     write_svg(ROOT / "assets" / "hero.svg", build_hero(p))
+    write_svg(ROOT / "assets" / "play-card.svg", build_play_card(p))
     for proj in p["projects"]:
         write_svg(ROOT / "assets" / "cards" / f"{proj['slug']}.svg", build_card(p, proj))
-    print(f"Built hero + {len(p['projects'])} project cards")
+    print(f"Built hero + play card + {len(p['projects'])} project cards")
 
 
 if __name__ == "__main__":

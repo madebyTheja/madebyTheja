@@ -81,43 +81,9 @@ I work across AI agents, interactive 3D web, and native desktop software. Curren
 
 ### Play
 
-<!-- GAME:START -->
-<img src="./assets/generated/game-board.svg" width="100%" alt="Spider-Grid: playable Tic-Tac-Toe board" />
-
-<div align="center">
-
-<table>
-    <tr>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+1&amp;body=Submit+to+place+X+on+square+%231."><img src="https://img.shields.io/badge/1-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 1" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+2&amp;body=Submit+to+place+X+on+square+%232."><img src="https://img.shields.io/badge/2-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 2" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+3&amp;body=Submit+to+place+X+on+square+%233."><img src="https://img.shields.io/badge/3-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 3" /></a></td>
-    </tr>
-    <tr>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+4&amp;body=Submit+to+place+X+on+square+%234."><img src="https://img.shields.io/badge/4-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 4" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+5&amp;body=Submit+to+place+X+on+square+%235."><img src="https://img.shields.io/badge/5-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 5" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+6&amp;body=Submit+to+place+X+on+square+%236."><img src="https://img.shields.io/badge/6-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 6" /></a></td>
-    </tr>
-    <tr>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+7&amp;body=Submit+to+place+X+on+square+%237."><img src="https://img.shields.io/badge/7-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 7" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+8&amp;body=Submit+to+place+X+on+square+%238."><img src="https://img.shields.io/badge/8-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 8" /></a></td>
-      <td align="center" width="120"><a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+MOVE+9&amp;body=Submit+to+place+X+on+square+%239."><img src="https://img.shields.io/badge/9-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square 9" /></a></td>
-    </tr>
-</table>
-
-<a href="https://github.com/madebyTheja/madebyTheja/issues/new?title=PLAY%3A+RESET&amp;body=Submit+to+reset+the+Spider-Grid+board."><img src="https://img.shields.io/badge/Reset-New_Game-242429?style=for-the-badge&amp;labelColor=070709" alt="New Game" /></a>
-
-</div>
-
-<details>
-<summary>How it works &amp; move log</summary>
-<br />
-
-Clicking a square opens a pre-filled GitHub Issue. Submitting it triggers a GitHub Action that validates your move, plays the bot's reply, updates the board SVG, and closes the issue (~15s).
-
-_No moves yet._
-
-</details>
-<!-- GAME:END -->
+<a href="https://madebytheja.github.io/madebyTheja/">
+  <img src="./assets/play-card.svg" width="100%" alt="Spider-Grid: instant Tic-Tac-Toe game — play in browser, no sign-in required" />
+</a>
 
 ---
 
