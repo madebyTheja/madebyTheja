@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Render the Black & Red Spider-Man GitHub stats card (assets/generated/stats.svg)."""
+"""Render the clean Black & Red GitHub stats card (assets/generated/stats.svg).
+
+Aggregates every account in profile.json -> theme.accounts. Uses GraphQL for
+annual contribution counts when GITHUB_TOKEN is available, and keeps the
+previous card on API failure instead of overwriting with zeros.
+"""
 
 from __future__ import annotations
 
@@ -17,17 +22,43 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT = ROOT / "assets" / "generated" / "stats.svg"
 
 
-def fetch_json(url: str) -> object:
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "madebyTheja-profile"}
+def fetch_json(url: str, payload: dict | None = None) -> object:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "madebyTheja-profile",
+    }
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
-    req = urllib.request.Request(url, headers=headers)
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_contributions(user: str) -> int:
+    if not TOKEN:
+        return 0
+    query = (
+        "query($u:String!){user(login:$u){contributionsCollection{"
+        "contributionCalendar{totalContributions}}}}"
+    )
+    resp = fetch_json("https://api.github.com/graphql", {"query": query, "variables": {"u": user}})
+    if isinstance(resp, dict):
+        return int(
+            resp.get("data", {})
+            .get("user", {})
+            .get("contributionsCollection", {})
+            .get("contributionCalendar", {})
+            .get("totalContributions", 0)
+        )
+    return 0
+
+
 def collect(accounts: list[str]) -> dict:
-    repos_total = stars = followers = 0
+    repos_total = contribs_total = followers = stars = 0
     langs: Counter[str] = Counter()
     for user in accounts:
         profile = fetch_json(f"https://api.github.com/users/{user}")
@@ -35,6 +66,10 @@ def collect(accounts: list[str]) -> dict:
         if not isinstance(profile, dict) or not isinstance(repos, list):
             raise ValueError(f"unexpected API response for {user}")
         followers += int(profile.get("followers") or 0)
+        try:
+            contribs_total += fetch_contributions(user)
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, TypeError):
+            pass
         for r in repos:
             if r.get("fork"):
                 continue
@@ -45,76 +80,89 @@ def collect(accounts: list[str]) -> dict:
     return {
         "accounts": accounts,
         "repos": repos_total,
+        "contribs": contribs_total,
         "stars": stars,
         "followers": followers,
         "languages": langs.most_common(),
-        "synced": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "synced": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
 
 
 def render(m: dict, t: dict) -> str:
-    W, H = 1200, 250
+    W, H = 1200, 196
     langs = m["languages"]
     total = sum(n for _, n in langs) or 1
-    palette = [t["ember"], t["nova"], t["field"], t["crimson"], "#FCA5A5", t["muted"]]
-    top = langs[:5]
-    rest = total - sum(n for _, n in top)
-    if rest:
-        top = top + [("Other", rest)]
+    palette = [t["red"], t["white"], t["red_soft"], t["red_dim"], "#52525B"]
+    if len(langs) > 4:
+        top = langs[:3]
+        rest = total - sum(n for _, n in top)
+        if rest:
+            top = top + [("Other", rest)]
+    else:
+        top = langs
+
+    if m["contribs"] > 0:
+        second_metric = ("CONTRIBUTIONS", m["contribs"])
+    elif m["stars"] > 0:
+        second_metric = ("STARS", m["stars"])
+    else:
+        second_metric = ("LANGUAGES", len(langs))
 
     metrics = [
         ("PUBLIC REPOS", m["repos"]),
-        ("STARS EARNED", m["stars"]),
+        second_metric,
         ("FOLLOWERS", m["followers"]),
         ("LANGUAGES", len(langs)),
     ]
+    # Avoid duplicating LANGUAGES if contribs == 0 and stars == 0
+    if second_metric[0] == "LANGUAGES":
+        metrics = [
+            ("PUBLIC REPOS", m["repos"]),
+            ("STARS", m["stars"]),
+            ("FOLLOWERS", m["followers"]),
+            ("LANGUAGES", len(langs)),
+        ]
+
     cells = []
     for i, (label, value) in enumerate(metrics):
-        x = 48 + i * 200
+        x = 44 + i * 192
         cells.append(
-            f'<text x="{x}" y="104" font-family="{SANS}" font-weight="700" font-size="58" letter-spacing="-2" fill="{t["nova"]}">{value}</text>'
-            f'<text x="{x + 2}" y="132" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="1.6" fill="{t["muted"]}">{label}</text>'
+            f'<text x="{x}" y="96" font-family="{SANS}" font-weight="700" font-size="50" letter-spacing="-1.6" fill="{t["white"]}">{value}</text>'
+            f'<text x="{x + 2}" y="122" font-family="{MONO}" font-weight="500" font-size="12" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
         )
 
-    bar_x, bar_w, y = 860, 292, 66
+    bar_x, bar_w, y = 842, 314, 62
     segs, legend, cx = [], [], bar_x
     for i, (name, n) in enumerate(top):
         w = bar_w * n / total
-        segs.append(f'<rect x="{cx:.1f}" y="{y}" width="{max(w - 3, 2):.1f}" height="12" rx="3" fill="{palette[i % len(palette)]}"/>')
+        segs.append(f'<rect x="{cx:.1f}" y="{y}" width="{max(w - 3, 2):.1f}" height="10" rx="3" fill="{palette[i % len(palette)]}"/>')
         cx += w
         row, col = divmod(i, 2)
-        lx, ly = bar_x + col * 150, y + 44 + row * 28
+        lx, ly = bar_x + col * 158, y + 38 + row * 24
         pct = round(100 * n / total)
         legend.append(
-            f'<rect x="{lx}" y="{ly - 10}" width="10" height="10" rx="2" fill="{palette[i % len(palette)]}"/>'
-            f'<text x="{lx + 18}" y="{ly}" font-family="{MONO}" font-weight="500" font-size="13" fill="{t["nova"]}" fill-opacity="0.88">{esc(name)} <tspan fill="{t["muted"]}">{pct}%</tspan></text>'
+            f'<rect x="{lx}" y="{ly - 9}" width="9" height="9" rx="2" fill="{palette[i % len(palette)]}"/>'
+            f'<text x="{lx + 16}" y="{ly}" font-family="{MONO}" font-weight="500" font-size="12.5" fill="{t["white"]}" fill-opacity="0.9">{esc(name)} <tspan fill="{t["muted"]}">{pct}%</tspan></text>'
         )
 
-    who = "  +  ".join(f"@{a}" for a in m["accounts"])
-    foot = f"SYNCED {m['synced']}  ·  {who}"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub stats: {m["repos"]} public repos, {m["stars"]} stars, {m["followers"]} followers, {len(langs)} languages">
+    who = " + ".join(f"@{a}" for a in m["accounts"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="GitHub activity for {esc(who)}">
   <defs><style>{font_css("sg700", "mono500", "mono700")}</style>
-    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="{t["ember"]}"/></pattern>
-    <linearGradient id="tf" x1="1" x2="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="tm"><rect width="{W}" height="{H}" fill="url(#tf)"/></mask>
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" fill="{t["panel"]}"/>
-    <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#tm)"/>
-    <rect width="5" height="64" y="40" fill="{t["ember"]}"/>
+    <rect x="0" y="0" width="3.5" height="{H}" fill="{t["red"]}"/>
     {"".join(cells)}
-    <line x1="828" y1="36" x2="828" y2="170" stroke="{t["line"]}"/>
-    <text x="{bar_x}" y="50" font-family="{MONO}" font-weight="700" font-size="13" letter-spacing="1.6" fill="{t["ember"]}">LANGUAGES BY REPO</text>
+    <line x1="806" y1="36" x2="806" y2="146" stroke="{t["line"]}"/>
+    <text x="{bar_x}" y="46" font-family="{MONO}" font-weight="700" font-size="12" letter-spacing="1.4" fill="{t["red"]}">LANGUAGES</text>
     {"".join(segs)}
     {"".join(legend)}
-    <rect y="{H - 46}" width="{W}" height="46" fill="#040406" fill-opacity="0.94"/>
-    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["ember"]}" stroke-opacity="0.5"/>
-    <circle cx="56" cy="{H - 23}" r="4.5" fill="{t["ember"]}"/>
-    <text x="72" y="{H - 18}" font-family="{MONO}" font-weight="500" font-size="13" letter-spacing="1.2" fill="{t["muted"]}">{esc(foot)}</text>
-    <text x="{W - 48}" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-weight="700" font-size="13" letter-spacing="1.2" fill="{t["nova"]}">AUTO-SYNC / 12H</text>
+    <line x1="44" y1="154" x2="{W - 44}" y2="154" stroke="{t["line"]}"/>
+    <text x="44" y="177" font-family="{MONO}" font-weight="500" font-size="11.5" fill="{t["muted"]}">{esc(who)}</text>
+    <text x="{W - 44}" y="177" text-anchor="end" font-family="{MONO}" font-weight="500" font-size="11.5" fill="{t["muted"]}">Updated {esc(m["synced"])}</text>
   </g>
-  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="17.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="13.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
 </svg>
 '''
 

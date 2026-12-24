@@ -19,29 +19,19 @@ concurrency:
 jobs:
   arcade:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Generate Spider-Man themed Snake (@madebyTheja)
+      - name: Generate Black & Red contribution snake (@madebyTheja)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: madebyTheja
           outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#E62429&color_dots=#f0f0f2,#ffcfd1,#ff8a8e,#f03e44,#b91c1c
-            dist/snake-dark.svg?palette=github-dark&color_snake=#FF4D52&color_dots=#16161e,#4d0b10,#7f1219,#b81820,#ff2e36
+            dist/snake.svg?palette=github-light&color_snake=#E11D2E&color_dots=#f0f0f2,#ffcfd3,#ff8790,#ef3b49,#b91c1c
+            dist/snake-dark.svg?palette=github-dark&color_snake=#FF4D58&color_dots=#141418,#4c0e14,#7f151e,#b91c28,#e11d2e
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate Pac-Man & Galaga graphs (@Deadmonster-a1)
-        uses: abozanona/pacman-contribution-graph@v5.0.0
-        with:
-          github_user_name: Deadmonster-a1
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          games: "pacman,galaga"
-          player_style: "aggressive"
-          hide_month_labels: "false"
 
       - name: Publish SVGs to output branch
         env:
@@ -50,11 +40,10 @@ jobs:
         run: |
           mkdir -p /tmp/arcade-out
           cp dist/*.svg /tmp/arcade-out/
-          ls -lh /tmp/arcade-out/
           cd /tmp/arcade-out
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add *.svg
-          git commit -m "chore(arcade): update contribution game SVGs"
+          git commit -m "chore: update contribution snake SVGs"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" output

@@ -1,7 +1,7 @@
 """Shared theme helpers for the madebyTheja profile assets (stdlib only).
 
-Every SVG embeds its own subset fonts as base64 so it renders consistently on
-GitHub (images are loaded through a proxy and cannot reach external fonts).
+Embeds subset woff2 fonts as base64 so SVGs render identically through GitHub's
+image proxy without external font requests.
 """
 
 from __future__ import annotations
@@ -19,13 +19,11 @@ PROFILE_PATH = ROOT / "profile.json"
 FONTS = {
     "sg500": ("SG", "space-grotesk-latin-500-normal.woff2", 500, "normal"),
     "sg700": ("SG", "space-grotesk-latin-700-normal.woff2", 700, "normal"),
-    "serif": ("IS", "instrument-serif-latin-400-italic.woff2", 400, "italic"),
     "mono500": ("JBM", "jetbrains-mono-latin-500-normal.woff2", 500, "normal"),
     "mono700": ("JBM", "jetbrains-mono-latin-700-normal.woff2", 700, "normal"),
 }
 
 SANS = "SG, 'Segoe UI', system-ui, sans-serif"
-SERIF = "IS, Georgia, serif"
 MONO = "JBM, ui-monospace, Consolas, monospace"
 
 MONO_ADVANCE = 0.6
@@ -37,14 +35,11 @@ def _b64(name: str) -> str:
 
 
 def font_css(*keys: str) -> str:
-    rules = []
-    for key in keys:
-        family, file, weight, style = FONTS[key]
-        rules.append(
-            f"@font-face{{font-family:{family};font-weight:{weight};font-style:{style};"
-            f"src:url(data:font/woff2;base64,{_b64(file)}) format('woff2');}}"
-        )
-    return "\n".join(rules)
+    return "\n".join(
+        f"@font-face{{font-family:{FONTS[k][0]};font-weight:{FONTS[k][2]};"
+        f"font-style:{FONTS[k][3]};src:url(data:font/woff2;base64,{_b64(FONTS[k][1])}) format('woff2');}}"
+        for k in keys
+    )
 
 
 def load_profile() -> dict:

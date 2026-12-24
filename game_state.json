@@ -10,7 +10,7 @@
   },
   "last_player": "",
   "last_move": "",
-  "last_message": "Your turn — click any open square below to drop an X. Spider-Bot replies with O.",
+  "last_message": "Click any number below to place X. The bot replies with O.",
   "history": [],
   "updated_at": "2026-12-24 10:55 UTC"
 }

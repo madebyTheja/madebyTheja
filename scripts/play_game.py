@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Spider-Grid: playable Black & Red Tic-Tac-Toe game for the GitHub profile README.
+"""Spider-Grid: minimal Black & Red Tic-Tac-Toe game for the GitHub profile README.
 
 Usage:
   python scripts/play_game.py --render
   python scripts/play_game.py --title "PLAY: MOVE 5" --player "octocat"
 
-Only uses Python stdlib and theme.py so it runs cleanly in GitHub Actions with
-zero third-party dependencies.
+Uses Python stdlib + theme.py only.
 """
 
 from __future__ import annotations
@@ -19,7 +18,6 @@ import re
 import sys
 import urllib.parse
 from datetime import datetime, timezone
-from pathlib import Path
 
 from theme import MONO, ROOT, SANS, esc, font_css, load_profile, wrap, write_svg
 
@@ -64,7 +62,7 @@ def default_state() -> dict:
         "score": {"visitors": 0, "bot": 0, "draws": 0, "games": 0},
         "last_player": "",
         "last_move": "",
-        "last_message": "Your turn — click any open square below to drop an X. Spider-Bot replies with O.",
+        "last_message": "Click any number below to place X. The bot replies with O.",
         "history": [],
         "updated_at": now_utc(),
     }
@@ -116,10 +114,8 @@ def pick_bot_move(board: list[str], rng: random.Random | None = None) -> int | N
     empty = [i for i, cell in enumerate(board) if not cell]
     if not empty:
         return None
-
     rng = rng or random.Random()
 
-    # Always take an immediate winning move for O.
     for idx in empty:
         board[idx] = "O"
         winner, _ = check_winner(board)
@@ -127,7 +123,6 @@ def pick_bot_move(board: list[str], rng: random.Random | None = None) -> int | N
         if winner == "O":
             return idx
 
-    # Always block an immediate winning move for X.
     for idx in empty:
         board[idx] = "X"
         winner, _ = check_winner(board)
@@ -135,7 +130,6 @@ def pick_bot_move(board: list[str], rng: random.Random | None = None) -> int | N
         if winner == "X":
             return idx
 
-    # Otherwise play optimal minimax 75% of the time so skilled visitors can beat the bot.
     if rng.random() < 0.25:
         return rng.choice(empty)
 
@@ -162,33 +156,27 @@ def apply_command(state: dict, title: str, raw_player: str, rng: random.Random |
         state["status"] = "playing"
         state["winner_line"] = None
         state["last_player"] = player
-        state["last_move"] = f"@{player} started a new match"
-        state["last_message"] = f"Fresh grid ready (reset by @{player}). Click any square 1–9 to play X!"
-        state["history"] = ([{"ts": ts, "player": player, "action": "RESET", "result": "New match started"}] + state.get("history", []))[:8]
+        state["last_move"] = f"@{player} reset the board"
+        state["last_message"] = f"Board reset by @{player}. Click any number below to place X."
+        state["history"] = (
+            [{"ts": ts, "player": player, "action": "RESET", "result": "New game"}]
+            + state.get("history", [])
+        )[:8]
         state["updated_at"] = ts
-        return True, f"🕷️ **Spider-Grid reset** by @{player}! A fresh board is live on the profile README — pick any square 1–9 to make the first move."
+        return True, f"Board reset by @{player}. Pick any square 1-9 on the profile README to start."
 
     m = MOVE_RE.match(title or "")
     if not m:
-        return False, (
-            "⚠️ Unrecognized game command. Use the clickable buttons on the profile README, "
-            "or open an issue titled `PLAY: MOVE 5` (1–9) or `PLAY: RESET`."
-        )
+        return False, "Unrecognized command. Open an issue titled `PLAY: MOVE 5` (1-9) or `PLAY: RESET`."
 
     cell_num = int(m.group(1))
     idx = cell_num - 1
 
     if state["status"] != "playing":
-        return False, (
-            f"🕷️ The current match has already ended (`{state['status']}`). "
-            "Click **Reset / New Game** on the README (or open an issue titled `PLAY: RESET`) to start a new round!"
-        )
+        return False, f"Match already ended (`{state['status']}`). Click **New Game** on the README to restart."
 
     if state["board"][idx]:
-        return False, (
-            f"⚠️ Square **#{cell_num}** is already taken by `{state['board'][idx]}`. "
-            "Pick one of the open crimson **PLAY** buttons on the profile README."
-        )
+        return False, f"Square **#{cell_num}** is already taken by `{state['board'][idx]}`."
 
     state["board"][idx] = "X"
     state["last_player"] = player
@@ -200,29 +188,27 @@ def apply_command(state: dict, title: str, raw_player: str, rng: random.Random |
         state["winner_line"] = win_line
         state["score"]["visitors"] += 1
         state["score"]["games"] += 1
-        state["last_move"] = f"@{player} → #{cell_num} (WIN)"
-        state["last_message"] = f"@{player} outsmarted Spider-Bot on square #{cell_num}! Click New Game to rematch."
-        state["history"] = ([{"ts": ts, "player": player, "action": f"X → #{cell_num}", "result": "Visitor victory"}] + state.get("history", []))[:8]
-        return True, (
-            f"🎉 **VICTORY!** @{player} dropped **X** on square **#{cell_num}** and defeated Spider-Bot! "
-            f"Scoreboard updated (`Visitors {state['score']['visitors']} — {state['score']['bot']} Bot`). "
-            "The profile README updates in ~15s."
-        )
+        state["last_move"] = f"@{player} -> #{cell_num} (Win)"
+        state["last_message"] = f"@{player} won on #{cell_num}. Click New Game for a rematch."
+        state["history"] = (
+            [{"ts": ts, "player": player, "action": f"X #{cell_num}", "result": "You won"}]
+            + state.get("history", [])
+        )[:8]
+        return True, f"@{player} won on square **#{cell_num}**. Score: You {state['score']['visitors']} - {state['score']['bot']} Bot."
 
     if winner == "DRAW":
         state["status"] = "draw"
         state["winner_line"] = None
         state["score"]["draws"] += 1
         state["score"]["games"] += 1
-        state["last_move"] = f"@{player} → #{cell_num} (DRAW)"
-        state["last_message"] = f"Stalemate! @{player} locked down square #{cell_num}. Click New Game for another round."
-        state["history"] = ([{"ts": ts, "player": player, "action": f"X → #{cell_num}", "result": "Draw"}] + state.get("history", []))[:8]
-        return True, (
-            f"🤝 **DRAW!** @{player} placed **X** on square **#{cell_num}** and sealed a stalemate against Spider-Bot. "
-            "Click **Reset / New Game** on the README to play again!"
-        )
+        state["last_move"] = f"@{player} -> #{cell_num} (Draw)"
+        state["last_message"] = f"Draw after @{player} played #{cell_num}. Click New Game to rematch."
+        state["history"] = (
+            [{"ts": ts, "player": player, "action": f"X #{cell_num}", "result": "Draw"}]
+            + state.get("history", [])
+        )[:8]
+        return True, f"Draw after @{player} played square **#{cell_num}**."
 
-    # Bot counter-move
     bot_idx = pick_bot_move(state["board"], rng=rng)
     bot_num = (bot_idx + 1) if bot_idx is not None else 0
     if bot_idx is not None:
@@ -234,38 +220,39 @@ def apply_command(state: dict, title: str, raw_player: str, rng: random.Random |
         state["winner_line"] = win_line
         state["score"]["bot"] += 1
         state["score"]["games"] += 1
-        state["last_move"] = f"@{player} → #{cell_num} · BOT → #{bot_num} (BOT WIN)"
-        state["last_message"] = f"Spider-Bot countered on #{bot_num} and won the grid! Click New Game for a rematch."
-        state["history"] = ([{"ts": ts, "player": player, "action": f"X → #{cell_num} / O → #{bot_num}", "result": "Bot won"}] + state.get("history", []))[:8]
-        return True, (
-            f"🕸️ **Spider-Bot wins!** You played **X** on **#{cell_num}**, and Spider-Bot countered with **O** on **#{bot_num}** "
-            f"for three in a row. Scoreboard: `Visitors {state['score']['visitors']} — {state['score']['bot']} Bot`."
-        )
+        state["last_move"] = f"@{player} #{cell_num} / Bot #{bot_num} (Bot win)"
+        state["last_message"] = f"Bot won on #{bot_num}. Click New Game to rematch."
+        state["history"] = (
+            [{"ts": ts, "player": player, "action": f"X #{cell_num}, O #{bot_num}", "result": "Bot won"}]
+            + state.get("history", [])
+        )[:8]
+        return True, f"You played **#{cell_num}**; Bot countered on **#{bot_num}** and won. Score: You {state['score']['visitors']} - {state['score']['bot']} Bot."
 
     if winner == "DRAW":
         state["status"] = "draw"
         state["winner_line"] = None
         state["score"]["draws"] += 1
         state["score"]["games"] += 1
-        state["last_move"] = f"@{player} → #{cell_num} · BOT → #{bot_num} (DRAW)"
-        state["last_message"] = f"Draw after Spider-Bot filled #{bot_num}! Click New Game to break the tie."
-        state["history"] = ([{"ts": ts, "player": player, "action": f"X → #{cell_num} / O → #{bot_num}", "result": "Draw"}] + state.get("history", []))[:8]
-        return True, (
-            f"🤝 **DRAW!** You played **X** on **#{cell_num}**, and Spider-Bot answered on **#{bot_num}** to finish in a draw."
-        )
+        state["last_move"] = f"@{player} #{cell_num} / Bot #{bot_num} (Draw)"
+        state["last_message"] = f"Draw after Bot filled #{bot_num}. Click New Game to rematch."
+        state["history"] = (
+            [{"ts": ts, "player": player, "action": f"X #{cell_num}, O #{bot_num}", "result": "Draw"}]
+            + state.get("history", [])
+        )[:8]
+        return True, f"Draw — you played **#{cell_num}**, Bot played **#{bot_num}**."
 
-    state["last_move"] = f"@{player} → #{cell_num} · BOT → #{bot_num}"
-    state["last_message"] = f"@{player} played #{cell_num}; Spider-Bot countered on #{bot_num}. Your turn — pick an open square!"
-    state["history"] = ([{"ts": ts, "player": player, "action": f"X → #{cell_num} / O → #{bot_num}", "result": "In progress"}] + state.get("history", []))[:8]
-    return True, (
-        f"🕷️ **Move registered!** @{player} dropped **X** on **#{cell_num}**, and Spider-Bot countered with **O** on **#{bot_num}**.\n\n"
-        "Refresh the profile README in ~15 seconds to see the updated board and make the next move!"
-    )
+    state["last_move"] = f"@{player} #{cell_num} / Bot #{bot_num}"
+    state["last_message"] = f"@{player} played #{cell_num}; Bot played #{bot_num}. Your turn."
+    state["history"] = (
+        [{"ts": ts, "player": player, "action": f"X #{cell_num}, O #{bot_num}", "result": "Playing"}]
+        + state.get("history", [])
+    )[:8]
+    return True, f"Move saved: @{player} played **X** on **#{cell_num}**, Bot countered with **O** on **#{bot_num}**. Refresh the profile README in ~15s."
 
 
 def render_board_svg(state: dict, t: dict) -> str:
-    W, H = 1200, 420
-    x0, y0, cell, gap = 48, 36, 96, 12
+    W, H = 1200, 356
+    x0, y0, cell, gap = 44, 34, 88, 10
     board = state["board"]
     win_line = state.get("winner_line")
     win_set = set(win_line) if isinstance(win_line, list) else set()
@@ -275,42 +262,35 @@ def render_board_svg(state: dict, t: dict) -> str:
         r, c = divmod(i, 3)
         cx = x0 + c * (cell + gap)
         cy = y0 + r * (cell + gap)
-        midx = cx + cell / 2
-        midy = cy + cell / 2
+        mx = cx + cell / 2
+        my = cy + cell / 2
         is_win = i in win_set
 
         if mark == "X":
-            bg = "#1A070A" if is_win else "#14080A"
-            border = t["ember"] if is_win else "#7F1D1D"
+            bg = "#1A080A" if is_win else "#14080A"
+            border = t["red"] if is_win else t["red_dim"]
             inner = (
-                f'<text x="{cx + 9}" y="{cy + 17}" font-family="{MONO}" font-weight="500" font-size="10" fill="{t["muted"]}">{i + 1}</text>'
-                f'<g transform="translate({midx:.1f},{midy:.1f})" stroke-linecap="square">'
-                f'<path d="M-23,-23 L23,23 M23,-23 L-23,23" stroke="{t["ember"]}" stroke-width="11" stroke-opacity="0.32"/>'
-                f'<path d="M-21,-21 L21,21 M21,-21 L-21,21" stroke="{t["ember"]}" stroke-width="6.5"/>'
-                f'<path d="M-21,-21 L21,21 M21,-21 L-21,21" stroke="{t["field"]}" stroke-width="2" stroke-opacity="0.85"/>'
+                f'<text x="{cx + 8}" y="{cy + 16}" font-family="{MONO}" font-weight="500" font-size="10" fill="{t["muted"]}">{i + 1}</text>'
+                f'<g transform="translate({mx:.1f},{my:.1f})" stroke-linecap="square">'
+                f'<path d="M-19,-19 L19,19 M19,-19 L-19,19" stroke="{t["red"]}" stroke-width="6.5"/>'
                 f"</g>"
             )
         elif mark == "O":
-            bg = "#16161C" if is_win else "#0A0B10"
-            border = t["nova"] if is_win else "#3F3F46"
+            bg = "#151519" if is_win else t["space"]
+            border = t["white"] if is_win else "#3F3F46"
             inner = (
-                f'<text x="{cx + 9}" y="{cy + 17}" font-family="{MONO}" font-weight="500" font-size="10" fill="{t["muted"]}">{i + 1}</text>'
-                f'<g transform="translate({midx:.1f},{midy:.1f})">'
-                f'<circle r="24" fill="none" stroke="{t["nova"]}" stroke-width="7"/>'
-                f'<circle r="24" fill="none" stroke="{t["ember"]}" stroke-width="1.5" stroke-dasharray="12 138" stroke-opacity="0.9"/>'
-                f"</g>"
+                f'<text x="{cx + 8}" y="{cy + 16}" font-family="{MONO}" font-weight="500" font-size="10" fill="{t["muted"]}">{i + 1}</text>'
+                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="21" fill="none" stroke="{t["white"]}" stroke-width="6"/>'
             )
         else:
             bg = t["space"]
             border = t["line"]
             inner = (
-                f'<path d="M{cx + 12},{cy + 16} V{cy + 12} H{cx + 16} M{cx + cell - 16},{cy + cell - 12} H{cx + cell - 12} V{cy + cell - 16}" '
-                f'fill="none" stroke="{t["ember"]}" stroke-opacity="0.30" stroke-width="1.2"/>'
-                f'<text x="{midx:.1f}" y="{midy + 10:.1f}" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="28" fill="#4A4A5A">{i + 1}</text>'
+                f'<text x="{mx:.1f}" y="{my + 8:.1f}" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="24" fill="#3F3F46">{i + 1}</text>'
             )
 
         cells_svg.append(
-            f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="12" fill="{bg}" stroke="{border}" stroke-width="1.6"/>'
+            f'<rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="10" fill="{bg}" stroke="{border}" stroke-width="1.4"/>'
             + inner
         )
 
@@ -323,107 +303,69 @@ def render_board_svg(state: dict, t: dict) -> str:
         lx2 = x0 + c2 * (cell + gap) + cell / 2
         ly2 = y0 + r2 * (cell + gap) + cell / 2
         strike_svg = (
-            f'<line x1="{lx1:.1f}" y1="{ly1:.1f}" x2="{lx2:.1f}" y2="{ly2:.1f}" stroke="{t["ember"]}" stroke-width="12" stroke-linecap="round" stroke-opacity="0.45"/>'
-            f'<line x1="{lx1:.1f}" y1="{ly1:.1f}" x2="{lx2:.1f}" y2="{ly2:.1f}" stroke="{t["nova"]}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<line x1="{lx1:.1f}" y1="{ly1:.1f}" x2="{lx2:.1f}" y2="{ly2:.1f}" stroke="{t["red"]}" stroke-width="10" stroke-linecap="round" stroke-opacity="0.45"/>'
+            f'<line x1="{lx1:.1f}" y1="{ly1:.1f}" x2="{lx2:.1f}" y2="{ly2:.1f}" stroke="{t["white"]}" stroke-width="3" stroke-linecap="round"/>'
         )
 
     status = state.get("status", "playing")
     if status == "playing":
-        badge_txt, badge_fill, badge_text = "YOUR TURN", t["ember"], t["nova"]
+        badge_txt, badge_fill, badge_stroke, badge_text = "YOUR TURN", t["red"], t["red"], t["white"]
     elif status == "x_win":
-        badge_txt, badge_fill, badge_text = "YOU WIN", t["ember"], t["nova"]
+        badge_txt, badge_fill, badge_stroke, badge_text = "YOU WIN", t["red"], t["red"], t["white"]
     elif status == "o_win":
-        badge_txt, badge_fill, badge_text = "BOT WINS", "none", t["nova"]
+        badge_txt, badge_fill, badge_stroke, badge_text = "BOT WINS", "none", t["white"], t["white"]
     else:
-        badge_txt, badge_fill, badge_text = "DRAW", "none", t["muted"]
+        badge_txt, badge_fill, badge_stroke, badge_text = "DRAW", "none", t["line"], t["muted"]
 
-    msg_lines = wrap(state.get("last_message", ""), 58)[:2]
+    msg_lines = wrap(state.get("last_message", ""), 60)[:2]
     msg_svg = "".join(
-        f'<text x="418" y="{166 + i * 26}" font-family="{SANS}" font-weight="500" font-size="19" fill="#E4E4E7">{esc(line)}</text>'
+        f'<text x="386" y="{144 + i * 24}" font-family="{SANS}" font-weight="500" font-size="17" fill="{t["text"]}">{esc(line)}</text>'
         for i, line in enumerate(msg_lines)
     )
 
     sc = state.get("score", {"visitors": 0, "bot": 0, "draws": 0, "games": 0})
     cards = [
-        ("VISITORS (X)", sc.get("visitors", 0), t["ember"]),
-        ("SPIDER-BOT (O)", sc.get("bot", 0), t["nova"]),
+        ("VISITORS (X)", sc.get("visitors", 0), t["red"]),
+        ("BOT (O)", sc.get("bot", 0), t["white"]),
         ("DRAWS", sc.get("draws", 0), "#52525B"),
     ]
     score_svg = []
     for i, (label, val, accent) in enumerate(cards):
-        sx = 418 + i * 244
+        sx = 386 + i * 256
         score_svg.append(
-            f'<rect x="{sx}" y="218" width="228" height="82" rx="12" fill="{t["space"]}" stroke="{t["line"]}" stroke-width="1.3"/>'
-            f'<rect x="{sx}" y="232" width="4" height="54" rx="2" fill="{accent}"/>'
-            f'<text x="{sx + 20}" y="247" font-family="{MONO}" font-weight="700" font-size="11.5" letter-spacing="1.4" fill="{t["muted"]}">{label}</text>'
-            f'<text x="{sx + 20}" y="286" font-family="{SANS}" font-weight="700" font-size="36" letter-spacing="-1" fill="{t["nova"]}">{int(val)}</text>'
+            f'<rect x="{sx}" y="198" width="240" height="78" rx="10" fill="{t["space"]}" stroke="{t["line"]}" stroke-width="1.2"/>'
+            f'<rect x="{sx}" y="212" width="3.5" height="50" rx="1.5" fill="{accent}"/>'
+            f'<text x="{sx + 18}" y="226" font-family="{MONO}" font-weight="500" font-size="11.5" letter-spacing="1.2" fill="{t["muted"]}">{label}</text>'
+            f'<text x="{sx + 18}" y="264" font-family="{SANS}" font-weight="700" font-size="34" letter-spacing="-1" fill="{t["white"]}">{int(val)}</text>'
         )
 
-    last_move = state.get("last_move") or "waiting for opening move — pick square 1–9"
-    last_move_short = last_move[:62]
-
-    corner_web = (
-        f'<path d="M{W},0 L{W - 140},0 M{W},0 L{W},140 M{W},0 L{W - 102},102 '
-        f'M{W - 72},0 A72,72 0 0,0 {W},72 M{W - 120},0 A120,120 0 0,0 {W},120" '
-        f'fill="none" stroke="{t["ember"]}" stroke-opacity="0.22" stroke-width="1.2"/>'
-    )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Spider-Grid Tic-Tac-Toe vs Spider-Bot. {esc(state.get('last_message', ''))}">
+    last_move = state.get("last_move") or "Waiting for first move"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Tic-Tac-Toe game board">
   <defs>
-    <style>
-{font_css("sg500", "sg700", "mono500", "mono700")}
-      .caret{{animation:blink 1s steps(1) infinite}}
-      @keyframes blink{{50%{{opacity:0}}}}
-      @media (prefers-reduced-motion: reduce){{.caret{{animation:none}}}}
-    </style>
-    <clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-    <pattern id="tone" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="{t["ember"]}"/></pattern>
-    <linearGradient id="tf" x1="1" x2="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="tm"><rect width="{W}" height="{H}" fill="url(#tf)"/></mask>
+    <style>{font_css("sg500", "sg700", "mono500", "mono700")}</style>
+    <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
     <rect width="{W}" height="{H}" fill="{t["panel"]}"/>
-    <rect width="{W}" height="{H}" fill="url(#tone)" mask="url(#tm)"/>
-    {corner_web}
-    <rect width="5" height="64" y="36" fill="{t["ember"]}"/>
+    <rect x="0" y="0" width="3.5" height="{H}" fill="{t["red"]}"/>
 
-    <!-- 3x3 Board -->
-    <rect x="{x0 - 12}" y="{y0 - 12}" width="{cell * 3 + gap * 2 + 24}" height="{cell * 3 + gap * 2 + 24}" rx="18" fill="#09090D" stroke="{t["line"]}" stroke-width="1.2"/>
     {"".join(cells_svg)}
     {strike_svg}
 
-    <!-- Vertical Divider -->
-    <line x1="392" y1="36" x2="392" y2="346" stroke="{t["line"]}" stroke-width="1"/>
+    <line x1="352" y1="34" x2="352" y2="322" stroke="{t["line"]}"/>
 
-    <!-- Right Arcade HUD -->
-    <text x="418" y="58" font-family="{MONO}" font-weight="700" font-size="14" letter-spacing="1.5" fill="{t["ember"]}">GAME.01</text>
-    <text x="498" y="58" font-family="{MONO}" font-weight="500" font-size="14" letter-spacing="1.4" fill="{t["muted"]}">/ INTERACTIVE · VS SPIDER-BOT</text>
+    <text x="386" y="54" font-family="{MONO}" font-weight="500" font-size="12" letter-spacing="1.4" fill="{t["muted"]}">TIC-TAC-TOE  ·  VS BOT</text>
+    <rect x="1044" y="36" width="112" height="24" rx="12" fill="{badge_fill}" stroke="{badge_stroke}" stroke-width="1.2"/>
+    <text x="1100" y="52" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="11" letter-spacing="1" fill="{badge_text}">{badge_txt}</text>
 
-    <rect x="1028" y="38" width="124" height="28" rx="14" fill="{badge_fill}" stroke="{t["ember"] if status != 'draw' else t['muted']}" stroke-width="1.5"/>
-    <text x="1090" y="57" text-anchor="middle" font-family="{MONO}" font-weight="700" font-size="12" letter-spacing="1.3" fill="{badge_text}">{badge_txt}</text>
-
-    <g transform="translate(418,124)">
-      <text x="2.5" y="2.5" font-family="{SANS}" font-weight="700" font-size="54" letter-spacing="-1.6" fill="{t["ember"]}" fill-opacity="0.72">Spider-Grid</text>
-      <text x="0" y="0" font-family="{SANS}" font-weight="700" font-size="54" letter-spacing="-1.6" fill="{t["nova"]}">Spider-Grid</text>
-    </g>
-
+    <text x="386" y="108" font-family="{SANS}" font-weight="700" font-size="44" letter-spacing="-1.4" fill="{t["white"]}">Spider-Grid</text>
     {msg_svg}
     {"".join(score_svg)}
 
-    <text x="418" y="338" font-family="{MONO}" font-weight="500" font-size="13.5" fill="{t["muted"]}">
-      <tspan fill="{t["ember"]}" font-weight="700">&gt; </tspan>{esc(last_move_short)}
-    </text>
-
-    <!-- Bottom Bar -->
-    <rect y="{H - 46}" width="{W}" height="46" fill="#040406" fill-opacity="0.94"/>
-    <line x1="0" y1="{H - 46}" x2="{W}" y2="{H - 46}" stroke="{t["ember"]}" stroke-opacity="0.5"/>
-    <circle cx="52" cy="{H - 23}" r="4.5" fill="{t["ember"]}">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <text x="68" y="{H - 18}" font-family="{MONO}" font-weight="500" font-size="12.5" letter-spacing="1.2" fill="{t["muted"]}">CLICK A SQUARE BELOW  ·  OPENS PRE-FILLED ISSUE  ·  BOT PLAYS IN ~15S</text>
-    <text x="{W - 48}" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-weight="700" font-size="12.5" letter-spacing="1.2" fill="{t["nova"]}">MATCHES: {int(sc.get("games", 0))}</text>
+    <text x="386" y="314" font-family="{MONO}" font-weight="500" font-size="12.5" fill="{t["muted"]}">{esc(last_move[:64])}</text>
+    <text x="{W - 44}" y="314" text-anchor="end" font-family="{MONO}" font-weight="500" font-size="12.5" fill="{t["muted"]}">Games: {int(sc.get("games", 0))}</text>
   </g>
-  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="17.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="13.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>
 </svg>
 '''
 
@@ -445,26 +387,18 @@ def build_readme_block(state: dict, repo: str) -> str:
             num = idx + 1
             mark = board[idx]
             if mark == "X":
-                cell_html = f'<img src="https://img.shields.io/badge/{num}-X-991B1B?style=for-the-badge&amp;labelColor=060609" alt="Square {num}: X" />'
+                cell_html = f'<img src="https://img.shields.io/badge/{num}-X-6B1219?style=for-the-badge&amp;labelColor=070709" alt="Square {num}: X" />'
             elif mark == "O":
-                cell_html = f'<img src="https://img.shields.io/badge/{num}-O-FAFAFA?style=for-the-badge&amp;labelColor=060609" alt="Square {num}: O" />'
+                cell_html = f'<img src="https://img.shields.io/badge/{num}-O-F4F4F5?style=for-the-badge&amp;labelColor=070709" alt="Square {num}: O" />'
             elif playing:
-                url = _issue_url(
-                    repo,
-                    f"PLAY: MOVE {num}",
-                    f"Hit **Create** to drop an **X** on square **#{num}** and challenge Spider-Bot! 🕷️",
-                )
-                cell_html = f'<a href="{esc(url)}"><img src="https://img.shields.io/badge/{num}-PLAY-E62429?style=for-the-badge&amp;labelColor=0D0E13" alt="Play square {num}" /></a>'
+                url = _issue_url(repo, f"PLAY: MOVE {num}", f"Submit to place X on square #{num}.")
+                cell_html = f'<a href="{esc(url)}"><img src="https://img.shields.io/badge/{num}-PLAY-E11D2E?style=for-the-badge&amp;labelColor=0E0F12" alt="Play square {num}" /></a>'
             else:
-                cell_html = f'<img src="https://img.shields.io/badge/{num}-OPEN-2A1216?style=for-the-badge&amp;labelColor=060609" alt="Square {num}: Open" />'
-            cols.append(f'      <td align="center" width="128">{cell_html}</td>')
+                cell_html = f'<img src="https://img.shields.io/badge/{num}-CLOSED-242429?style=for-the-badge&amp;labelColor=070709" alt="Square {num}: Closed" />'
+            cols.append(f'      <td align="center" width="120">{cell_html}</td>')
         rows.append("    <tr>\n" + "\n".join(cols) + "\n    </tr>")
 
-    reset_url = _issue_url(
-        repo,
-        "PLAY: RESET",
-        "Hit **Create** to reset the Spider-Grid board and start a fresh match! 🕸️",
-    )
+    reset_url = _issue_url(repo, "PLAY: RESET", "Submit to reset the Spider-Grid board.")
 
     history_rows = []
     for item in state.get("history", [])[:6]:
@@ -474,19 +408,13 @@ def build_readme_block(state: dict, repo: str) -> str:
         ts = esc(item.get("ts", ""))
         history_rows.append(f"| `{ts}` | @{p} | `{act}` | {res} |")
     if history_rows:
-        hist_md = "\n".join(
-            [
-                "| Time (UTC) | Player | Move | Outcome |",
-                "| --- | --- | --- | --- |",
-                *history_rows,
-            ]
-        )
+        hist_md = "\n".join(["| Time (UTC) | Player | Move | Outcome |", "| --- | --- | --- | --- |", *history_rows])
     else:
-        hist_md = "_No moves yet — be the very first challenger to drop an **X**!_"
+        hist_md = "_No moves yet._"
 
     lines = [
         START_MARKER,
-        f'<img src="./assets/generated/game-board.svg" width="100%" alt="Spider-Grid: playable Black and Red Tic-Tac-Toe game" />',
+        '<img src="./assets/generated/game-board.svg" width="100%" alt="Spider-Grid: playable Tic-Tac-Toe board" />',
         "",
         '<div align="center">',
         "",
@@ -494,17 +422,15 @@ def build_readme_block(state: dict, repo: str) -> str:
         "\n".join(rows),
         "</table>",
         "",
-        f'<a href="{esc(reset_url)}"><img src="https://img.shields.io/badge/Reset-New_Game-2A1216?style=for-the-badge&amp;labelColor=060609" alt="Reset / New Game" /></a>',
+        f'<a href="{esc(reset_url)}"><img src="https://img.shields.io/badge/Reset-New_Game-242429?style=for-the-badge&amp;labelColor=070709" alt="New Game" /></a>',
         "",
         "</div>",
         "",
         "<details>",
-        "<summary><strong>How to play Spider-Grid &amp; recent move log</strong></summary>",
+        "<summary>How it works &amp; move log</summary>",
         "<br />",
         "",
-        "1. Click any crimson **`PLAY`** button (`1`–`9`) above to open a pre-filled GitHub Issue.",
-        "2. Press **Create** — a GitHub Action validates your move, runs **Spider-Bot (`O`)**, updates the SVG board, and closes the issue automatically (~15s).",
-        "3. Refresh the profile to see your `@username` on the live board and move log below!",
+        "Clicking a square opens a pre-filled GitHub Issue. Submitting it triggers a GitHub Action that validates your move, plays the bot's reply, updates the board SVG, and closes the issue (~15s).",
         "",
         hist_md,
         "",
@@ -527,11 +453,11 @@ def update_readme(state: dict, repo: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--render", action="store_true", help="Only render board SVG and README block.")
-    parser.add_argument("--title", default=os.environ.get("ISSUE_TITLE", ""), help="Issue title command.")
-    parser.add_argument("--player", default=os.environ.get("ISSUE_USER", ""), help="GitHub username.")
+    parser.add_argument("--render", action="store_true")
+    parser.add_argument("--title", default=os.environ.get("ISSUE_TITLE", ""))
+    parser.add_argument("--player", default=os.environ.get("ISSUE_USER", ""))
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "madebyTheja/madebyTheja"))
-    parser.add_argument("--write-reply", action="store_true", help="Write reply markdown to game_reply.md.")
+    parser.add_argument("--write-reply", action="store_true")
     args = parser.parse_args()
 
     profile = load_profile()
@@ -554,7 +480,6 @@ def main() -> None:
         print(f"APPLIED: {reply}")
     else:
         print(f"IGNORED: {reply}")
-        # Exit 0 so the workflow cleanly posts the friendly explanation & closes the issue.
         sys.exit(0)
 
 
