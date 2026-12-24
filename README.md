@@ -72,11 +72,7 @@ I work across AI agents, interactive 3D web, and native desktop software. Curren
 <!-- TELEMETRY:END -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/madebyTheja/madebyTheja/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/madebyTheja/madebyTheja/output/snake.svg" />
-    <img width="100%" alt="Contribution snake animation" src="https://raw.githubusercontent.com/madebyTheja/madebyTheja/output/snake-dark.svg" />
-  </picture>
+  <img src="./assets/generated/snake.svg" width="100%" alt="Animated Black and Red snake eating the name THEJA" />
 </p>
 
 ### Play

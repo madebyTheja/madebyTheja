@@ -31,6 +31,9 @@ jobs:
       - name: Rebuild hero, play card, and project cards from profile.json
         run: python scripts/build_profile.py
 
+      - name: Rebuild THEJA snake animation
+        run: python scripts/build_snake.py
+
       - name: Refresh stats card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
