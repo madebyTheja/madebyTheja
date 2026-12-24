@@ -36,6 +36,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_telemetry.py
 
+      - name: Re-render Spider-Grid board SVG
+        run: python scripts/play_game.py --render
+
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
@@ -43,5 +46,8 @@ jobs:
           git add assets README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: rebuild profile assets"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 2
+            done
           fi

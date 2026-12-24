@@ -1,0 +1,16 @@
+{
+  "board": ["", "", "", "", "", "", "", "", ""],
+  "status": "playing",
+  "winner_line": null,
+  "score": {
+    "visitors": 0,
+    "bot": 0,
+    "draws": 0,
+    "games": 0
+  },
+  "last_player": "",
+  "last_move": "",
+  "last_message": "Your turn — click any open square below to drop an X. Spider-Bot replies with O.",
+  "history": [],
+  "updated_at": "2026-12-24 10:55 UTC"
+}
